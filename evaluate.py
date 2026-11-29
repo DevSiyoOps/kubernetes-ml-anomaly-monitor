@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Train, tune and evaluate the Isolation Forest, following the course
+"""Train, tune and evaluate the Isolation Forest against a second unsupervised model (One-Class SVM)
+and two simple baselines (CPU threshold, rolling z-score), following the course
 pipeline: split -> fit preprocessing on train only -> train -> tune on validation -> finalize ->
-evaluate once on test.
+evaluate once on test. Every detector is tuned on the same validation runs and frozen before test.
 
   python3 evaluate.py                         # steps 1-5 (tuning on validation, test untouched)
   python3 evaluate.py --final                 # steps 6-7, run ONCE when the choices are final
@@ -13,7 +14,8 @@ Steps
   3  train on normal rows of the train runs only; the scaler is fitted on those rows only
   4  contamination sweep on validation (contamination = share of NORMAL training rows that the
      model is allowed to flag, because the training data has no attacks)
-  5  feature-set ablation on the same validation runs; plots; report
+  5  tune the One-Class SVM (nu) and the baselines on the same validation runs; feature-set
+     ablation; plots; report
   6  (--final) refit with the chosen settings on train + the normal validation runs
   7  (--final) score the test runs once, write the metrics, save the model
 
@@ -24,7 +26,7 @@ because the autoscaler is still recovering from the attack then. The Isolation F
 its numbers are the mean (and std) over 5 seeds.
 
 Outputs in --out (default 3_model_output/): report.md, selected.json, contamination_sweep.csv/.png,
-validation_metrics.csv, ablation.csv, timeline_<run>.png, and after --final: test_metrics.csv,
+ocsvm_sweep.csv, validation_metrics.csv (all detectors), ablation.csv, timeline_<run>.png, and after --final: test_metrics.csv,
 final_report.md, test_log.csv, and model/isolation_forest.joblib. Both steps also save
 <split>_confusion_matrix.png, <split>_roc_curve.png and <split>_pr_curve.png (lecture slides 9-12).
 """
@@ -45,12 +47,13 @@ from sklearn.ensemble import IsolationForest  # noqa: E402
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
+from sklearn.svm import OneClassSVM  # noqa: E402
 
 # where a run set lives; the finished 2.5-hour set is in 2.5_hour_run_results/
 RESULTS_ROOT = os.getenv("RESULTS_ROOT", "7.5_hour_run_results")
 SPLIT = {
     "train": ["normal_steady", "normal_ramp"],
-    "validation": ["normal_wave", "attack_flood"],
+    "validation": ["normal_wave", "attack_flood", "normal_batch", "attack_creep"],   # last 2 added 2026-11-24
     "test": ["normal_bursts", "attack_heavy", "attack_yoyo"],
 }
 BASE = ["replicas", "cpu_utilization", "request_rate"]
@@ -64,6 +67,10 @@ FEATURE_SETS = {
 DEFAULT_FEATURES = "B_extended"
 CONTAMINATIONS = [0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2]
 SEEDS = [0, 1, 2, 3, 4]
+NUS = CONTAMINATIONS                     # One-Class SVM nu: also the share of training rows outside
+OCSVM_GAMMAS = [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, "scale"]
+Z_WINDOWS = [8, 20, 40]                  # rows (2, 5, 10 minutes at 15 s)
+Z_KS = np.round(np.arange(1.5, 8.01, 0.25), 2)
 MODEL_PATH = os.path.join(RESULTS_ROOT, "model", "isolation_forest.joblib")
 
 # chart colours (categorical slots 1-4 of the default validated palette)
@@ -92,9 +99,20 @@ def add_features(run):
 
 
 def load(path):
-    if not os.path.exists(path):
-        sys.exit(f"{path} not found. Make it with export_runs.py (or old/simulate_runs.py for practice).")
-    df = pd.read_csv(path)
+    """path: one dataset.csv, or several joined by commas (e.g. the 2.5-hour set + the repeat runs)."""
+    frames = []
+    for p in path.split(","):
+        if not os.path.exists(p):
+            sys.exit(f"{p} not found. Make it with export_runs.py (or old/simulate_runs.py for practice).")
+        frames.append(pd.read_csv(p))
+    df = pd.concat(frames, ignore_index=True)
+    dup = df.groupby("run")["timestamp"].apply(lambda t: t.duplicated().any())
+    if dup.any():
+        sys.exit(f"the same run appears twice: {', '.join(dup[dup].index)}")
+    steps = df.groupby("run")["timestamp"].apply(lambda t: np.median(np.diff(np.sort(t.to_numpy()))))
+    if steps.round().nunique() > 1:
+        print(f"WARNING: runs have different row steps ({sorted(steps.round().unique())} s). "
+              "Export new runs with export_runs.py --step 15 to match the 2.5-hour set.")
     if "in_run" in df:
         df = df[df["in_run"] == 1]
     df = pd.concat([add_features(g) for _, g in df.groupby("run")], ignore_index=True)
@@ -173,10 +191,74 @@ def iforest_outputs(model, X):
     return model.predict(X) == -1, -model.score_samples(X)
 
 
-def sweep(train_X, val, val_X, keep):
+def fit_ocsvm(X, nu, seed=None, gamma="scale"):
+    """One-Class SVM, RBF kernel. Deterministic, so the seed is ignored. Like the Isolation Forest it
+    is trained on normal rows only; nu is roughly the share of training rows left outside, gamma
+    sets how tightly the boundary wraps the training rows (larger = tighter)."""
+    return make_pipeline(StandardScaler(), OneClassSVM(kernel="rbf", gamma=gamma, nu=nu)).fit(X)
+
+
+def ocsvm_sweep(train_X, val, val_X, keep):
+    """nu x gamma grid on validation; returns (all rows, chosen nu, chosen gamma)."""
+    parts = []
+    for g in OCSVM_GAMMAS:
+        s = sweep(train_X, val, val_X, keep, lambda X, nu, _s, g=g: fit_ocsvm(X, nu, gamma=g),
+                  ocsvm_outputs, seeds=[0], values=NUS)
+        parts.append(s.assign(gamma=str(g)))
+    sv = pd.concat(parts, ignore_index=True)
+    best = sv.assign(neg_fpr=-sv["fpr"], neg_c=-sv["contamination"]).sort_values(
+        ["f1", "neg_fpr", "neg_c"], ascending=False).iloc[0]
+    g = best["gamma"]
+    return sv, float(best["contamination"]), (g if g == "scale" else float(g))
+
+
+def ocsvm_outputs(model, X):
+    return model.predict(X) == -1, -model.decision_function(X)
+
+
+def zscore(df, window):
+    """Largest upward z-score of CPU and request rate vs the previous `window` rows of the same run."""
+    out = np.zeros(len(df))
+    for _, g in df.groupby("run"):
+        zs = []
+        for c in ["cpu_utilization", "request_rate"]:
+            x = g[c]
+            prev = x.shift(1).rolling(window, min_periods=4)
+            sd = np.maximum(prev.std(), 0.05 * prev.mean().abs() + 0.5)  # floor: steady signals
+            zs.append(((x - prev.mean()) / sd).fillna(0))
+        out[g.index.to_numpy()] = np.maximum(*zs)
+    return out
+
+
+def tune_threshold(df, score, keep, candidates):
+    best = None
+    for t in candidates:
+        m = evaluate_flags(df, score > t, score, keep)
+        if best is None or (m["f1"], -m["fpr"]) > (best[1]["f1"], -best[1]["fpr"]):
+            best = (float(t), m)
+    return best
+
+
+def tune_baselines(val, keep):
+    """CPU threshold and rolling z-score, tuned on validation by the same rule (best F1, then FPR)."""
+    cpu = val["cpu_utilization"].to_numpy()
+    cands = np.unique(np.quantile(cpu, np.linspace(0.3, 0.999, 300)))
+    t_cpu, m_cpu = tune_threshold(val, cpu, keep, cands)
+    best_z = None
+    for w in Z_WINDOWS:
+        z = zscore(val, w)
+        k, m = tune_threshold(val, z, keep, Z_KS)
+        if best_z is None or (m["f1"], -m["fpr"]) > (best_z[2]["f1"], -best_z[2]["fpr"]):
+            best_z = (w, k, m)
+    return {"cpu_threshold": t_cpu, "z_window": best_z[0], "z_k": best_z[1]}, m_cpu, best_z[2]
+
+
+def sweep(train_X, val, val_X, keep, fit=fit_iforest, outputs=iforest_outputs, seeds=SEEDS,
+          values=CONTAMINATIONS):
+    """Mean metrics over seeds for each value of the model's outlier share (contamination or nu)."""
     rows = []
-    for c in CONTAMINATIONS:
-        per_seed = [evaluate_flags(val, *iforest_outputs(fit_iforest(train_X, c, s), val_X), keep) for s in SEEDS]
+    for c in values:
+        per_seed = [evaluate_flags(val, *outputs(fit(train_X, c, s), val_X), keep) for s in seeds]
         mean, std = mean_std(per_seed)
         rows.append(dict(contamination=c, **mean, **{f"{k}_std": v for k, v in std.items()
                                                        if k in ("precision", "recall", "f1", "fpr")}))
@@ -411,9 +493,17 @@ def tuning(args):
                f"Isolation Forest on validation ({args.features}), mean of {len(SEEDS)} seeds"
                + ("  [SYNTHETIC]" if synthetic else ""))
 
-    print("step 5: feature ablation")
+    print("step 5: One-Class SVM, baselines and feature ablation")
     if_val = sw[sw["contamination"] == chosen].iloc[0].to_dict()
-    val_rows = [dict(detector=f"Isolation Forest ({args.features}, c={chosen:g})", **if_val)]
+    sv, nu, gamma = ocsvm_sweep(tr[feats], val, val[feats], keep)
+    sv.rename(columns={"contamination": "nu"}).to_csv(os.path.join(args.out, "ocsvm_sweep.csv"), index=False)
+    sv_val = sv[(sv["contamination"] == nu) & (sv["gamma"] == str(gamma))].iloc[0].drop(
+        ["contamination", "gamma"]).to_dict()
+    params, m_cpu, m_z = tune_baselines(val, keep)
+    val_rows = [dict(detector=f"Isolation Forest ({args.features}, c={chosen:g})", **if_val),
+                dict(detector=f"One-Class SVM ({args.features}, nu={nu:g}, gamma={gamma})", **sv_val),
+                dict(detector=f"CPU threshold (> {params['cpu_threshold']:.1f}%)", **m_cpu),
+                dict(detector=f"rolling z-score (window {params['z_window']}, k={params['z_k']})", **m_z)]
     pd.DataFrame(val_rows).to_csv(os.path.join(args.out, "validation_metrics.csv"), index=False)
 
     abl = []
@@ -430,16 +520,24 @@ def tuning(args):
 
     if_outs = [iforest_outputs(fit_iforest(tr[feats], chosen, s), val[feats]) for s in SEEDS]
     f_if = if_outs[0][0]
-    run_rows = per_run(val, keep, [("Isolation Forest", if_outs)])
+    f_sv, s_sv = ocsvm_outputs(fit_ocsvm(tr[feats], nu, gamma=gamma), val[feats])
+    z = zscore(val, params["z_window"])
+    cpu_v = val["cpu_utilization"].to_numpy()
+    f_cpu, f_z = cpu_v > params["cpu_threshold"], z > params["z_k"]
+    run_rows = per_run(val, keep, [("Isolation Forest", if_outs), ("One-Class SVM", [(f_sv, s_sv)]),
+                                   ("CPU threshold", [(f_cpu, cpu_v)]), ("z-score", [(f_z, z)])])
     pd.DataFrame(run_rows).to_csv(os.path.join(args.out, "per_run_validation.csv"), index=False)
-    plot_eval_figs(val, keep, [("Isolation Forest", f_if, if_outs[0][1], C_IF)], "validation_", args.out, synthetic)
+    plot_eval_figs(val, keep, [("Isolation Forest", f_if, if_outs[0][1], C_IF), ("One-Class SVM", f_sv, s_sv, C_4),
+                               ("CPU threshold", f_cpu, cpu_v, C_CPU), ("z-score", f_z, z, C_Z)],
+                   "validation_", args.out, synthetic)
     for run_name, run in val.groupby("run"):
         idx = run.index.to_numpy()
-        plot_timeline(run, [("Isolation Forest", f_if[idx], C_IF)],
+        plot_timeline(run, [("Isolation Forest", f_if[idx], C_IF), ("One-Class SVM", f_sv[idx], C_4),
+                            ("CPU threshold", f_cpu[idx], C_CPU), ("z-score", f_z[idx], C_Z)],
                       os.path.join(args.out, f"timeline_{run_name}.png"), synthetic)
 
-    selected = dict(features=args.features, feature_list=feats, contamination=chosen, grace_s=args.grace,
-                    seeds=SEEDS, data=args.data, synthetic=synthetic,
+    selected = dict(features=args.features, feature_list=feats, contamination=chosen, ocsvm_nu=nu, ocsvm_gamma=gamma,
+                    grace_s=args.grace, seeds=SEEDS, data=args.data, synthetic=synthetic, **params,
                     chosen_on=time.strftime("%Y-%m-%d %H:%M"))
     with open(os.path.join(args.out, "selected.json"), "w") as f:
         json.dump(selected, f, indent=2)
@@ -460,7 +558,18 @@ def tuning(args):
             f"\nChosen: **{chosen:g}**. Plot: `contamination_sweep.png`.\n",
             "Confusion matrices, ROC and precision-recall curves on validation (Isolation Forest seed 0): "
             "`validation_confusion_matrix.png`, `validation_roc_curve.png`, `validation_pr_curve.png`.\n",
-            "## Model on validation\n",
+            f"## One-Class SVM sweep ({args.features}, validation)\n",
+            "nu plays the same role as contamination: roughly the share of normal training rows left "
+            "outside the learned boundary. gamma sets how tightly the boundary wraps the training rows. "
+            "Both were chosen by the same rule; the table shows the best nu for each gamma "
+            "(all rows in `ocsvm_sweep.csv`).\n",
+            table(sv.sort_values(["f1"], ascending=False).groupby("gamma", sort=False).head(1).to_dict("records"),
+                  [("gamma", lambda r: r["gamma"]), ("nu", lambda r: f"{r['contamination']:g}")] + METRIC_COLS),
+            f"\nChosen: **nu {nu:g}, gamma {gamma}**.\n",
+            "## Detectors on validation (each tuned on these runs)\n",
+            "The CPU threshold and z-score are simple rules, not ML models. They are here so the models "
+            "have something to beat. The threshold, window and k were each tuned on validation by the "
+            "same rule as the models (best F1, then lower false-positive rate).\n",
             table(val_rows, [("detector", lambda r: r["detector"])] + METRIC_COLS),
             "\n## Per workload (each validation run)\n",
             "FPR on a normal run = share of its rows flagged by mistake. Recall and episodes only apply to attack runs.\n",
@@ -475,7 +584,8 @@ def tuning(args):
             "\nNext: when these choices are final, run `python3 evaluate.py --final` once.\n"]
     with open(os.path.join(args.out, "report.md"), "w") as f:
         f.write("\n".join(rep))
-    print(f"chosen contamination {chosen:g}; validation F1 {if_val['f1']:.3f}")
+    print(f"chosen contamination {chosen:g}, nu {nu:g}, gamma {gamma}; validation F1: Isolation Forest {if_val['f1']:.3f}, "
+          f"One-Class SVM {sv_val['f1']:.3f}, CPU threshold {m_cpu['f1']:.3f}, z-score {m_z['f1']:.3f}")
     print(f"wrote {args.out}/report.md (and csv/png files)")
 
 
@@ -487,6 +597,10 @@ def final(args):
         sys.exit(f"{sel_path} not found: run python3 evaluate.py (steps 1-5) first.")
     with open(sel_path) as f:
         sel = json.load(f)
+    missing = [k for k in ("ocsvm_nu", "ocsvm_gamma", "cpu_threshold", "z_window", "z_k") if k not in sel]
+    if missing:
+        sys.exit(f"{sel_path} has no {', '.join(missing)}: it was made before the One-Class SVM and "
+                 "baselines were added. Run python3 evaluate.py (steps 1-5) on this data first.")
     log_path = os.path.join(args.out, "test_log.csv")
     if os.path.exists(log_path):
         prev = pd.read_csv(log_path)
@@ -509,7 +623,16 @@ def final(args):
         models.append(m)
         per_seed.append(evaluate_flags(test, *iforest_outputs(m, test[feats]), keep))
     if_mean, if_std = mean_std(per_seed)
-    rows = [dict(detector="Isolation Forest", **if_mean)]
+    svm = fit_ocsvm(fit_rows[feats], sel["ocsvm_nu"], gamma=sel["ocsvm_gamma"])
+    f_sv, s_sv = ocsvm_outputs(svm, test[feats])
+    cpu = test["cpu_utilization"].to_numpy()
+    z = zscore(test, sel["z_window"])
+    f_cpu, f_z = cpu > sel["cpu_threshold"], z > sel["z_k"]
+    m_sv = evaluate_flags(test, f_sv, s_sv, keep)
+    m_cpu = evaluate_flags(test, f_cpu, cpu, keep)
+    m_z = evaluate_flags(test, f_z, z, keep)
+    rows = [dict(detector="Isolation Forest", **if_mean), dict(detector="One-Class SVM", **m_sv),
+            dict(detector="CPU threshold", **m_cpu), dict(detector="rolling z-score", **m_z)]
     pd.DataFrame(rows).to_csv(os.path.join(args.out, "test_metrics.csv"), index=False)
 
     by_kind = []
@@ -519,23 +642,34 @@ def final(args):
         ks = keep[sub_idx]
         res = [evaluate_flags(sub, *iforest_outputs(mm, sub[feats]), ks) for mm in models]
         by_kind.append(dict(detector=f"Isolation Forest, {kind} only", **mean_std(res)[0]))
+        by_kind.append(dict(detector=f"One-Class SVM, {kind} only",
+                            **evaluate_flags(sub, f_sv[sub_idx], s_sv[sub_idx], ks)))
+        by_kind.append(dict(detector=f"CPU threshold, {kind} only",
+                            **evaluate_flags(sub, f_cpu[sub_idx], cpu[sub_idx], ks)))
+        by_kind.append(dict(detector=f"z-score, {kind} only", **evaluate_flags(sub, f_z[sub_idx], z[sub_idx], ks)))
 
     if_outs = [iforest_outputs(mm, test[feats]) for mm in models]
     f_if = if_outs[0][0]
     write_predictions(test, feats, f_if, if_outs[0][1], os.path.join(args.out, "predictions.csv"))
-    run_rows = per_run(test, keep, [("Isolation Forest", if_outs)])
+    run_rows = per_run(test, keep, [("Isolation Forest", if_outs), ("One-Class SVM", [(f_sv, s_sv)]),
+                                    ("CPU threshold", [(f_cpu, cpu)]), ("z-score", [(f_z, z)])])
     pd.DataFrame(run_rows).to_csv(os.path.join(args.out, "per_run_test.csv"), index=False)
-    plot_eval_figs(test, keep, [("Isolation Forest", f_if, if_outs[0][1], C_IF)], "test_", args.out, synthetic)
+    plot_eval_figs(test, keep, [("Isolation Forest", f_if, if_outs[0][1], C_IF), ("One-Class SVM", f_sv, s_sv, C_4),
+                                ("CPU threshold", f_cpu, cpu, C_CPU), ("z-score", f_z, z, C_Z)],
+                   "test_", args.out, synthetic)
     for run_name, run in test.groupby("run"):
         idx = run.index.to_numpy()
-        plot_timeline(run, [("Isolation Forest", f_if[idx], C_IF)],
+        plot_timeline(run, [("Isolation Forest", f_if[idx], C_IF), ("One-Class SVM", f_sv[idx], C_4),
+                            ("CPU threshold", f_cpu[idx], C_CPU), ("z-score", f_z[idx], C_Z)],
                       os.path.join(args.out, f"test_timeline_{run_name}.png"), synthetic)
 
     if not synthetic:
+        model_path = MODEL_PATH.replace(".joblib", f"_{sel['features']}.joblib")   # one file per feature set
+        os.makedirs(os.path.dirname(model_path), exist_ok=True)
         joblib.dump({"model": models[0], "features": feats, "contamination": sel["contamination"],
                      "trained_on": sorted(fit_rows["run"].unique()), "saved": time.strftime("%Y-%m-%d %H:%M")},
-                    MODEL_PATH)
-        print(f"step 7: model saved to {MODEL_PATH}")
+                    model_path)
+        print(f"step 7: model saved to {model_path}")
     else:
         print("step 7: synthetic data, model not saved")
 
@@ -544,8 +678,10 @@ def final(args):
     if synthetic:
         rep.append("> **SYNTHETIC practice data from old/simulate_runs.py. These numbers are not results.**\n")
     rep += [f"Settings fixed on validation ({sel['chosen_on']}): features {sel['features']} "
-            f"({', '.join(feats)}), contamination {sel['contamination']:g}, grace {sel['grace_s']:.0f} s.\n",
-            f"Isolation Forest refitted on {len(fit_rows)} normal rows: {', '.join(sorted(fit_rows['run'].unique()))}.\n",
+            f"({', '.join(feats)}), contamination {sel['contamination']:g}, One-Class SVM nu "
+            f"{sel['ocsvm_nu']:g} gamma {sel['ocsvm_gamma']}, CPU threshold {sel['cpu_threshold']:.1f}%, z-score window "
+            f"{sel['z_window']} rows, k={sel['z_k']}, grace {sel['grace_s']:.0f} s.\n",
+            f"Both models refitted on {len(fit_rows)} normal rows: {', '.join(sorted(fit_rows['run'].unique()))}.\n",
             "## Test split\n", data_summary(df[df["split"] == "test"]),
             "\n## All test runs\n", table(rows, [("detector", lambda r: r["detector"])] + METRIC_COLS),
             f"\nIsolation Forest: mean of {len(models)} seeds (std: {std_txt}).\n",
@@ -561,12 +697,13 @@ def final(args):
     with open(os.path.join(args.out, "final_report.md"), "w") as f:
         f.write("\n".join(rep))
     log = pd.DataFrame([dict(when=time.strftime("%Y-%m-%d %H:%M:%S"), data=args.data, features=sel["features"],
-                             contamination=sel["contamination"], f1_iforest=if_mean["f1"])])
+                             contamination=sel["contamination"], f1_iforest=if_mean["f1"],
+                             f1_cpu=m_cpu["f1"], f1_z=m_z["f1"], ocsvm_nu=sel["ocsvm_nu"], f1_ocsvm=m_sv["f1"])])
     if os.path.exists(log_path):
         log = pd.concat([pd.read_csv(log_path), log], ignore_index=True)
     log.to_csv(log_path, index=False)
     for r in rows:
-        print(f"  {r['detector']:<18} precision {r['precision']:.3f}  recall {r['recall']:.3f}  "
+        print(f"  {r['detector']:<16} precision {r['precision']:.3f}  recall {r['recall']:.3f}  "
               f"F1 {r['f1']:.3f}  FPR {r['fpr']:.3f}  episodes {r['episodes_detected']:.1f}/{r['episodes']:.0f}")
     print(f"wrote {args.out}/final_report.md")
 

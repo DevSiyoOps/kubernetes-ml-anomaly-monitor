@@ -4,7 +4,8 @@
   python3 run_scenarios.py list                         # show the scenarios
   python3 run_scenarios.py run normal_steady --dry-run  # print the plan and pod commands only
   python3 run_scenarios.py run normal_steady attack_flood --scale 0.4    # short pilot
-  python3 run_scenarios.py run all                      # the full set, about 2.5 h
+  python3 run_scenarios.py run all                      # the original 7 scenarios, about 2.5 h
+  python3 run_scenarios.py run new                      # the 2 added validation scenarios, about 55 min
   python3 run_scenarios.py run attack_yoyo --suffix _r2 # a repeat, saved as attack_yoyo_r2
 
 For every run this writes
@@ -50,6 +51,12 @@ FLOOD = dict(workers=16, ms=10, sleep=0)      # many cheap requests
 HEAVY = dict(workers=3, ms=800, sleep=0.2)    # few expensive requests (high CPU per request)
 YOYO_ON = dict(workers=10, ms=40, sleep=0)    # short bursts timed against the HPA scale-down
 BENIGN = dict(workers=4, ms=40, sleep=0.2)    # flash crowd that is still normal traffic
+# Added 2026-11-24 for the validation set (not like the test attacks heavy / yo-yo):
+BATCH = dict(workers=1, ms=1000, sleep=0.5)   # legitimate batch job: few expensive requests, labelled normal
+CREEP = dict(ms=100, sleep=0.05)              # low-and-slow attack: workers added 1 at a time every 2 min
+# Added 2026-11-25 for a second holdout, scored once with the models frozen on 2026-11-24 (never used to choose):
+SCRAPE = dict(workers=4, ms=200, sleep=0.2)   # API scraping: mid-cost requests at a mid rate (between flood and heavy)
+SALE = dict(workers=4, ms=40, sleep=0.2)      # sustained legitimate peak (a sale): busy-burst traffic for 8 min, normal
 
 
 def seg(phase, kind, start, end, load, label="normal", event_id=""):
@@ -100,6 +107,30 @@ def _attack_yoyo():
     return 1020, segs
 
 
+def _normal_batch():
+    # Hard normal run: two 4 min batch jobs of expensive requests on top of the background. High CPU per
+    # request like the heavy attack, but at a lower rate, and labelled normal.
+    segs = [seg("baseline", "steady", 0, 1200, BASE)]
+    for i, t in enumerate((240, 720)):
+        segs.append(seg(f"batch{i + 1}", "batch", t, t + 240, BATCH))
+    return 1200, segs
+
+
+def _attack_creep():
+    # Low-and-slow attack: from 240 s one more 100 ms worker joins every 2 min (1..6 workers, 12 min),
+    # so the load climbs gradually instead of jumping. The whole climb is one episode (creep1).
+    segs = [seg("baseline", "steady", 0, 1200, BASE)]
+    for i in range(6):
+        t = 240 + i * 120
+        segs.append(seg(f"creep{i + 1}", "creep", t, 960, dict(CREEP, workers=1), "attack", "creep1"))
+    return 1200, segs
+
+
+def _normal_sale():
+    # Hard normal run: one 8 min sustained peak of ordinary requests (a sale), much longer than the 45 s bursts.
+    return 1200, [seg("baseline", "steady", 0, 1200, BASE), seg("sale1", "sale", 300, 780, SALE)]
+
+
 SCENARIOS = {
     "normal_steady": ("constant background traffic", _normal_steady),
     "normal_ramp": ("traffic rising to 5x and back in 2 min steps", _normal_ramp),
@@ -108,7 +139,14 @@ SCENARIOS = {
     "attack_flood": ("background plus two 3 min request floods", _attack("flood", FLOOD)),
     "attack_heavy": ("background plus two 3 min expensive-request attacks", _attack("heavy", HEAVY)),
     "attack_yoyo": ("background plus a 12 min on/off yo-yo attack", _attack_yoyo),
+    "normal_batch": ("background plus two 4 min batch jobs of 1 s requests (labelled normal)", _normal_batch),
+    "attack_creep": ("background plus a 12 min low-and-slow attack, +1 worker every 2 min", _attack_creep),
+    "normal_sale": ("background plus one 8 min sustained legitimate peak (labelled normal)", _normal_sale),
+    "attack_scrape": ("background plus two 3 min API-scraping attacks (mid-cost requests)", _attack("scrape", SCRAPE)),
 }
+ORIGINAL = ["normal_steady", "normal_ramp", "normal_wave", "normal_bursts", "attack_flood", "attack_heavy", "attack_yoyo"]
+NEW = ["normal_batch", "attack_creep"]   # 'run new' runs these; 'run all' still means the original 7
+HOLDOUT = ["normal_sale", "attack_scrape"]   # 'run holdout': second holdout, scored once with the frozen models
 
 
 def est_rps(s):
@@ -298,16 +336,23 @@ def run_one(scenario, args):
     if missing:
         print(f"  warning: not Running at the start time: {', '.join(missing)} (check: kubectl get pods -l role=loadgen)")
 
-    last = -1
+    last, lost = -1, 0
     while vm_now() < t0 + duration:
         minute = int((vm_now() - t0) // 60)
         if minute != last:
             st = hpa_info().get("status", {})
+            lost += not st          # the cluster did not answer (e.g. Docker Desktop was quit)
+            lost += max(0, minute - last - 1) if last >= 0 else 0   # skipped minutes: the Mac slept (lid closed)
             print(f"  {run}: minute {minute:>2}/{duration // 60}  replicas={st.get('currentReplicas')} "
                   f"desired={st.get('desiredReplicas')}")
             last = minute
         time.sleep(2)
     delete_pods(run)
+    if lost:   # data has a gap: leave the run incomplete so export skips it and a re-run redoes it
+        meta["cluster_lost_minutes"] = lost
+        with open(os.path.join(out_dir, "meta.json"), "w") as f:
+            json.dump(meta, f, indent=2)
+        sys.exit(f"  FAILED: {lost} minute(s) of {run} were lost (cluster down or Mac asleep); run left incomplete")
     meta["complete"] = True   # export_runs.py skips runs that were interrupted
     with open(os.path.join(out_dir, "meta.json"), "w") as f:
         json.dump(meta, f, indent=2)
@@ -319,7 +364,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
     r = sub.add_parser("run")
-    r.add_argument("scenarios", nargs="+", help="scenario names, or 'all'")
+    r.add_argument("scenarios", nargs="+", help="scenario names, 'all' (original 7) or 'new' (the 2 added)")
     r.add_argument("--scale", type=float, default=1.0, help="multiply every duration (0.4 for a pilot)")
     r.add_argument("--cooldown", type=int, default=900, help="max seconds to wait for the HPA to settle")
     r.add_argument("--suffix", default="", help="appended to the run name, e.g. _r2 for a repeat")
@@ -336,7 +381,7 @@ def main():
         print(f"  total {total / 60:.0f} min of load, plus settling time between runs")
         return
 
-    names = list(SCENARIOS) if args.scenarios == ["all"] else args.scenarios
+    names = {"all": ORIGINAL, "new": NEW, "holdout": HOLDOUT}.get(" ".join(args.scenarios), args.scenarios)
     unknown = [n for n in names if n not in SCENARIOS]
     if unknown:
         sys.exit(f"unknown scenario(s): {', '.join(unknown)}. Try: python3 run_scenarios.py list")
