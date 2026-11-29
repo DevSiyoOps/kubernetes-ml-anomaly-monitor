@@ -1,0 +1,757 @@
+[2026-11-25 00:20:21] === overnight start: scenarios 'holdout', sets _full _r2 _r3 _r4 _r5 _r6 _r7 _r8 _r9, results in holdout_results ===
+[2026-11-25 00:20:21] On AC power
+[2026-11-25 00:20:21] Docker is up
+[2026-11-25 00:20:21] Cluster node Ready
+[2026-11-25 00:20:22] hpa-app and all monitoring pods ready
+[2026-11-25 00:20:22] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-25 00:20:22] HPA reads CPU: cpu: 13%/50% 1 10 10
+[2026-11-25 00:20:22] --- set _full starting ---
+
+=== normal_sale_full: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=2 min=1
+  waiting for the HPA to settle: current=2 desired=2 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_full: minute  0/20  replicas=1 desired=1
+  normal_sale_full: minute  1/20  replicas=5 desired=5
+  normal_sale_full: minute  2/20  replicas=7 desired=7
+  normal_sale_full: minute  3/20  replicas=7 desired=7
+  normal_sale_full: minute  4/20  replicas=7 desired=7
+  normal_sale_full: minute  5/20  replicas=7 desired=7
+  normal_sale_full: minute  6/20  replicas=10 desired=10
+  normal_sale_full: minute  7/20  replicas=10 desired=10
+  normal_sale_full: minute  8/20  replicas=10 desired=10
+  normal_sale_full: minute  9/20  replicas=10 desired=10
+  normal_sale_full: minute 10/20  replicas=10 desired=10
+  normal_sale_full: minute 11/20  replicas=10 desired=10
+  normal_sale_full: minute 12/20  replicas=10 desired=10
+  normal_sale_full: minute 13/20  replicas=10 desired=10
+  normal_sale_full: minute 14/20  replicas=10 desired=10
+  normal_sale_full: minute 15/20  replicas=10 desired=10
+  normal_sale_full: minute 16/20  replicas=10 desired=10
+  normal_sale_full: minute 17/20  replicas=10 desired=10
+  normal_sale_full: minute 18/20  replicas=10 desired=10
+  normal_sale_full: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_full
+
+=== attack_scrape_full: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_full: minute  0/20  replicas=1 desired=1
+  attack_scrape_full: minute  1/20  replicas=8 desired=10
+  attack_scrape_full: minute  2/20  replicas=10 desired=10
+  attack_scrape_full: minute  3/20  replicas=10 desired=10
+  attack_scrape_full: minute  4/20  replicas=10 desired=10
+  attack_scrape_full: minute  5/20  replicas=10 desired=10
+  attack_scrape_full: minute  6/20  replicas=10 desired=10
+  attack_scrape_full: minute  7/20  replicas=10 desired=10
+  attack_scrape_full: minute  8/20  replicas=10 desired=10
+  attack_scrape_full: minute  9/20  replicas=10 desired=10
+  attack_scrape_full: minute 10/20  replicas=10 desired=10
+  attack_scrape_full: minute 11/20  replicas=10 desired=10
+  attack_scrape_full: minute 12/20  replicas=10 desired=10
+  attack_scrape_full: minute 13/20  replicas=10 desired=10
+  attack_scrape_full: minute 14/20  replicas=10 desired=10
+  attack_scrape_full: minute 15/20  replicas=10 desired=10
+  attack_scrape_full: minute 16/20  replicas=10 desired=10
+  attack_scrape_full: minute 17/20  replicas=10 desired=10
+  attack_scrape_full: minute 18/20  replicas=10 desired=10
+  attack_scrape_full: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_full
+[2026-11-25 01:14:53] --- set _full finished ---
+[2026-11-25 01:14:53] --- set _r2 starting ---
+
+=== normal_sale_r2: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r2: minute  0/20  replicas=1 desired=1
+  normal_sale_r2: minute  1/20  replicas=5 desired=6
+  normal_sale_r2: minute  2/20  replicas=6 desired=6
+  normal_sale_r2: minute  3/20  replicas=6 desired=6
+  normal_sale_r2: minute  4/20  replicas=6 desired=6
+  normal_sale_r2: minute  5/20  replicas=6 desired=6
+  normal_sale_r2: minute  6/20  replicas=10 desired=10
+  normal_sale_r2: minute  7/20  replicas=10 desired=10
+  normal_sale_r2: minute  8/20  replicas=10 desired=10
+  normal_sale_r2: minute  9/20  replicas=10 desired=10
+  normal_sale_r2: minute 10/20  replicas=10 desired=10
+  normal_sale_r2: minute 11/20  replicas=10 desired=10
+  normal_sale_r2: minute 12/20  replicas=10 desired=10
+  normal_sale_r2: minute 13/20  replicas=10 desired=10
+  normal_sale_r2: minute 14/20  replicas=10 desired=10
+  normal_sale_r2: minute 15/20  replicas=10 desired=10
+  normal_sale_r2: minute 16/20  replicas=10 desired=10
+  normal_sale_r2: minute 17/20  replicas=10 desired=10
+  normal_sale_r2: minute 18/20  replicas=10 desired=10
+  normal_sale_r2: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r2
+
+=== attack_scrape_r2: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r2: minute  0/20  replicas=1 desired=1
+  attack_scrape_r2: minute  1/20  replicas=4 desired=6
+  attack_scrape_r2: minute  2/20  replicas=6 desired=7
+  attack_scrape_r2: minute  3/20  replicas=7 desired=7
+  attack_scrape_r2: minute  4/20  replicas=7 desired=7
+  attack_scrape_r2: minute  5/20  replicas=7 desired=7
+  attack_scrape_r2: minute  6/20  replicas=10 desired=10
+  attack_scrape_r2: minute  7/20  replicas=10 desired=10
+  attack_scrape_r2: minute  8/20  replicas=10 desired=10
+  attack_scrape_r2: minute  9/20  replicas=10 desired=10
+  attack_scrape_r2: minute 10/20  replicas=10 desired=10
+  attack_scrape_r2: minute 11/20  replicas=10 desired=10
+  attack_scrape_r2: minute 12/20  replicas=10 desired=10
+  attack_scrape_r2: minute 13/20  replicas=10 desired=10
+  attack_scrape_r2: minute 14/20  replicas=10 desired=10
+  attack_scrape_r2: minute 15/20  replicas=10 desired=10
+  attack_scrape_r2: minute 16/20  replicas=10 desired=10
+  attack_scrape_r2: minute 17/20  replicas=10 desired=10
+  attack_scrape_r2: minute 18/20  replicas=10 desired=10
+  attack_scrape_r2: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r2
+[2026-11-25 02:08:55] --- set _r2 finished ---
+[2026-11-25 02:08:55] --- set _r3 starting ---
+
+=== normal_sale_r3: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r3: minute  0/20  replicas=1 desired=1
+  normal_sale_r3: minute  1/20  replicas=4 desired=6
+  normal_sale_r3: minute  2/20  replicas=8 desired=8
+  normal_sale_r3: minute  3/20  replicas=8 desired=8
+  normal_sale_r3: minute  4/20  replicas=8 desired=8
+  normal_sale_r3: minute  5/20  replicas=8 desired=8
+  normal_sale_r3: minute  6/20  replicas=10 desired=10
+  normal_sale_r3: minute  7/20  replicas=10 desired=10
+  normal_sale_r3: minute  8/20  replicas=10 desired=10
+  normal_sale_r3: minute  9/20  replicas=10 desired=10
+  normal_sale_r3: minute 10/20  replicas=10 desired=10
+  normal_sale_r3: minute 11/20  replicas=10 desired=10
+  normal_sale_r3: minute 12/20  replicas=10 desired=10
+  normal_sale_r3: minute 13/20  replicas=10 desired=10
+  normal_sale_r3: minute 14/20  replicas=10 desired=10
+  normal_sale_r3: minute 15/20  replicas=10 desired=10
+  normal_sale_r3: minute 16/20  replicas=10 desired=10
+  normal_sale_r3: minute 17/20  replicas=10 desired=10
+  normal_sale_r3: minute 18/20  replicas=10 desired=10
+  normal_sale_r3: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r3
+
+=== attack_scrape_r3: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r3: minute  0/20  replicas=1 desired=1
+  attack_scrape_r3: minute  1/20  replicas=5 desired=5
+  attack_scrape_r3: minute  2/20  replicas=6 desired=6
+  attack_scrape_r3: minute  3/20  replicas=6 desired=6
+  attack_scrape_r3: minute  4/20  replicas=6 desired=6
+  attack_scrape_r3: minute  5/20  replicas=6 desired=6
+  attack_scrape_r3: minute  6/20  replicas=10 desired=10
+  attack_scrape_r3: minute  7/20  replicas=10 desired=10
+  attack_scrape_r3: minute  8/20  replicas=10 desired=10
+  attack_scrape_r3: minute  9/20  replicas=10 desired=10
+  attack_scrape_r3: minute 10/20  replicas=10 desired=10
+  attack_scrape_r3: minute 11/20  replicas=10 desired=10
+  attack_scrape_r3: minute 12/20  replicas=10 desired=10
+  attack_scrape_r3: minute 13/20  replicas=10 desired=10
+  attack_scrape_r3: minute 14/20  replicas=10 desired=10
+  attack_scrape_r3: minute 15/20  replicas=10 desired=10
+  attack_scrape_r3: minute 16/20  replicas=10 desired=10
+  attack_scrape_r3: minute 17/20  replicas=10 desired=10
+  attack_scrape_r3: minute 18/20  replicas=10 desired=10
+  attack_scrape_r3: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r3
+[2026-11-25 03:02:57] --- set _r3 finished ---
+[2026-11-25 03:02:57] --- set _r4 starting ---
+
+=== normal_sale_r4: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=9 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=5 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r4: minute  0/20  replicas=1 desired=1
+  normal_sale_r4: minute  1/20  replicas=4 desired=5
+  normal_sale_r4: minute  2/20  replicas=6 desired=6
+  normal_sale_r4: minute  3/20  replicas=6 desired=6
+  normal_sale_r4: minute  4/20  replicas=6 desired=6
+  normal_sale_r4: minute  5/20  replicas=6 desired=6
+  normal_sale_r4: minute  6/20  replicas=10 desired=10
+  normal_sale_r4: minute  7/20  replicas=10 desired=10
+  normal_sale_r4: minute  8/20  replicas=10 desired=10
+  normal_sale_r4: minute  9/20  replicas=10 desired=10
+  normal_sale_r4: minute 10/20  replicas=10 desired=10
+  normal_sale_r4: minute 11/20  replicas=10 desired=10
+  normal_sale_r4: minute 12/20  replicas=10 desired=10
+  normal_sale_r4: minute 13/20  replicas=10 desired=10
+  normal_sale_r4: minute 14/20  replicas=10 desired=10
+  normal_sale_r4: minute 15/20  replicas=10 desired=10
+  normal_sale_r4: minute 16/20  replicas=10 desired=10
+  normal_sale_r4: minute 17/20  replicas=10 desired=10
+  normal_sale_r4: minute 18/20  replicas=10 desired=10
+  normal_sale_r4: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r4
+
+=== attack_scrape_r4: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r4: minute  0/20  replicas=1 desired=1
+  attack_scrape_r4: minute  1/20  replicas=4 desired=7
+  attack_scrape_r4: minute  2/20  replicas=7 desired=7
+  attack_scrape_r4: minute  3/20  replicas=7 desired=7
+  attack_scrape_r4: minute  4/20  replicas=7 desired=7
+  attack_scrape_r4: minute  5/20  replicas=7 desired=7
+  attack_scrape_r4: minute  6/20  replicas=10 desired=10
+  attack_scrape_r4: minute  7/20  replicas=10 desired=10
+  attack_scrape_r4: minute  8/20  replicas=10 desired=10
+  attack_scrape_r4: minute  9/20  replicas=10 desired=10
+  attack_scrape_r4: minute 10/20  replicas=10 desired=10
+  attack_scrape_r4: minute 11/20  replicas=10 desired=10
+  attack_scrape_r4: minute 12/20  replicas=10 desired=10
+  attack_scrape_r4: minute 13/20  replicas=10 desired=10
+  attack_scrape_r4: minute 14/20  replicas=10 desired=10
+  attack_scrape_r4: minute 15/20  replicas=10 desired=10
+  attack_scrape_r4: minute 16/20  replicas=10 desired=10
+  attack_scrape_r4: minute 17/20  replicas=10 desired=10
+  attack_scrape_r4: minute 18/20  replicas=10 desired=10
+  attack_scrape_r4: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r4
+[2026-11-25 03:57:00] --- set _r4 finished ---
+[2026-11-25 03:57:00] --- set _r5 starting ---
+
+=== normal_sale_r5: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=2 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r5: minute  0/20  replicas=1 desired=1
+  normal_sale_r5: minute  1/20  replicas=4 desired=7
+  normal_sale_r5: minute  2/20  replicas=7 desired=7
+  normal_sale_r5: minute  3/20  replicas=7 desired=7
+  normal_sale_r5: minute  4/20  replicas=7 desired=7
+  normal_sale_r5: minute  5/20  replicas=7 desired=7
+  normal_sale_r5: minute  6/20  replicas=10 desired=10
+  normal_sale_r5: minute  7/20  replicas=10 desired=10
+  normal_sale_r5: minute  8/20  replicas=10 desired=10
+  normal_sale_r5: minute  9/20  replicas=10 desired=10
+  normal_sale_r5: minute 10/20  replicas=10 desired=10
+  normal_sale_r5: minute 11/20  replicas=10 desired=10
+  normal_sale_r5: minute 12/20  replicas=10 desired=10
+  normal_sale_r5: minute 13/20  replicas=10 desired=10
+  normal_sale_r5: minute 14/20  replicas=10 desired=10
+  normal_sale_r5: minute 15/20  replicas=10 desired=10
+  normal_sale_r5: minute 16/20  replicas=10 desired=10
+  normal_sale_r5: minute 17/20  replicas=10 desired=10
+  normal_sale_r5: minute 18/20  replicas=10 desired=10
+  normal_sale_r5: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r5
+
+=== attack_scrape_r5: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r5: minute  0/20  replicas=1 desired=1
+  attack_scrape_r5: minute  1/20  replicas=4 desired=6
+  attack_scrape_r5: minute  2/20  replicas=8 desired=8
+  attack_scrape_r5: minute  3/20  replicas=8 desired=8
+  attack_scrape_r5: minute  4/20  replicas=8 desired=8
+  attack_scrape_r5: minute  5/20  replicas=8 desired=8
+  attack_scrape_r5: minute  6/20  replicas=10 desired=10
+  attack_scrape_r5: minute  7/20  replicas=10 desired=10
+  attack_scrape_r5: minute  8/20  replicas=10 desired=10
+  attack_scrape_r5: minute  9/20  replicas=10 desired=10
+  attack_scrape_r5: minute 10/20  replicas=10 desired=10
+  attack_scrape_r5: minute 11/20  replicas=10 desired=10
+  attack_scrape_r5: minute 12/20  replicas=10 desired=10
+  attack_scrape_r5: minute 13/20  replicas=10 desired=10
+  attack_scrape_r5: minute 14/20  replicas=10 desired=10
+  attack_scrape_r5: minute 15/20  replicas=10 desired=10
+  attack_scrape_r5: minute 16/20  replicas=10 desired=10
+  attack_scrape_r5: minute 17/20  replicas=10 desired=10
+  attack_scrape_r5: minute 18/20  replicas=10 desired=10
+  attack_scrape_r5: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r5
+[2026-11-25 04:51:17] --- set _r5 finished ---
+[2026-11-25 04:51:17] --- set _r6 starting ---
+
+=== normal_sale_r6: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r6: minute  0/20  replicas=1 desired=1
+  normal_sale_r6: minute  1/20  replicas=4 desired=6
+  normal_sale_r6: minute  2/20  replicas=7 desired=7
+  normal_sale_r6: minute  3/20  replicas=7 desired=7
+  normal_sale_r6: minute  4/20  replicas=7 desired=7
+  normal_sale_r6: minute  5/20  replicas=7 desired=7
+  normal_sale_r6: minute  6/20  replicas=10 desired=10
+  normal_sale_r6: minute  7/20  replicas=10 desired=10
+  normal_sale_r6: minute  8/20  replicas=10 desired=10
+  normal_sale_r6: minute  9/20  replicas=10 desired=10
+  normal_sale_r6: minute 10/20  replicas=10 desired=10
+  normal_sale_r6: minute 11/20  replicas=10 desired=10
+  normal_sale_r6: minute 12/20  replicas=10 desired=10
+  normal_sale_r6: minute 13/20  replicas=10 desired=10
+  normal_sale_r6: minute 14/20  replicas=10 desired=10
+  normal_sale_r6: minute 15/20  replicas=10 desired=10
+  normal_sale_r6: minute 16/20  replicas=10 desired=10
+  normal_sale_r6: minute 17/20  replicas=10 desired=10
+  normal_sale_r6: minute 18/20  replicas=10 desired=10
+  normal_sale_r6: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r6
+
+=== attack_scrape_r6: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=5 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r6: minute  0/20  replicas=1 desired=1
+  attack_scrape_r6: minute  1/20  replicas=6 desired=6
+  attack_scrape_r6: minute  2/20  replicas=6 desired=6
+  attack_scrape_r6: minute  3/20  replicas=6 desired=7
+  attack_scrape_r6: minute  4/20  replicas=7 desired=7
+  attack_scrape_r6: minute  5/20  replicas=7 desired=7
+  attack_scrape_r6: minute  6/20  replicas=10 desired=10
+  attack_scrape_r6: minute  7/20  replicas=10 desired=10
+  attack_scrape_r6: minute  8/20  replicas=10 desired=10
+  attack_scrape_r6: minute  9/20  replicas=10 desired=10
+  attack_scrape_r6: minute 10/20  replicas=10 desired=10
+  attack_scrape_r6: minute 11/20  replicas=10 desired=10
+  attack_scrape_r6: minute 12/20  replicas=10 desired=10
+  attack_scrape_r6: minute 13/20  replicas=10 desired=10
+  attack_scrape_r6: minute 14/20  replicas=10 desired=10
+  attack_scrape_r6: minute 15/20  replicas=10 desired=10
+  attack_scrape_r6: minute 16/20  replicas=10 desired=10
+  attack_scrape_r6: minute 17/20  replicas=10 desired=10
+  attack_scrape_r6: minute 18/20  replicas=10 desired=10
+  attack_scrape_r6: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r6
+[2026-11-25 05:45:19] --- set _r6 finished ---
+[2026-11-25 05:45:19] --- set _r7 starting ---
+
+=== normal_sale_r7: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r7: minute  0/20  replicas=1 desired=1
+  normal_sale_r7: minute  1/20  replicas=8 desired=9
+  normal_sale_r7: minute  2/20  replicas=9 desired=9
+  normal_sale_r7: minute  3/20  replicas=9 desired=9
+  normal_sale_r7: minute  4/20  replicas=9 desired=9
+  normal_sale_r7: minute  5/20  replicas=9 desired=9
+  normal_sale_r7: minute  6/20  replicas=10 desired=10
+  normal_sale_r7: minute  7/20  replicas=10 desired=10
+  normal_sale_r7: minute  8/20  replicas=10 desired=10
+  normal_sale_r7: minute  9/20  replicas=10 desired=10
+  normal_sale_r7: minute 10/20  replicas=10 desired=10
+  normal_sale_r7: minute 11/20  replicas=10 desired=10
+  normal_sale_r7: minute 12/20  replicas=10 desired=10
+  normal_sale_r7: minute 13/20  replicas=10 desired=10
+  normal_sale_r7: minute 14/20  replicas=10 desired=10
+  normal_sale_r7: minute 15/20  replicas=10 desired=10
+  normal_sale_r7: minute 16/20  replicas=10 desired=10
+  normal_sale_r7: minute 17/20  replicas=10 desired=10
+  normal_sale_r7: minute 18/20  replicas=10 desired=10
+  normal_sale_r7: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r7
+
+=== attack_scrape_r7: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r7: minute  0/20  replicas=1 desired=1
+  attack_scrape_r7: minute  1/20  replicas=6 desired=10
+  attack_scrape_r7: minute  2/20  replicas=10 desired=10
+  attack_scrape_r7: minute  3/20  replicas=10 desired=10
+  attack_scrape_r7: minute  4/20  replicas=10 desired=10
+  attack_scrape_r7: minute  5/20  replicas=10 desired=10
+  attack_scrape_r7: minute  6/20  replicas=10 desired=10
+  attack_scrape_r7: minute  7/20  replicas=10 desired=10
+  attack_scrape_r7: minute  8/20  replicas=10 desired=10
+  attack_scrape_r7: minute  9/20  replicas=10 desired=10
+  attack_scrape_r7: minute 10/20  replicas=10 desired=10
+  attack_scrape_r7: minute 11/20  replicas=10 desired=10
+  attack_scrape_r7: minute 12/20  replicas=10 desired=10
+  attack_scrape_r7: minute 13/20  replicas=10 desired=10
+  attack_scrape_r7: minute 14/20  replicas=10 desired=10
+  attack_scrape_r7: minute 15/20  replicas=10 desired=10
+  attack_scrape_r7: minute 16/20  replicas=10 desired=10
+  attack_scrape_r7: minute 17/20  replicas=10 desired=10
+  attack_scrape_r7: minute 18/20  replicas=10 desired=10
+  attack_scrape_r7: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r7
+[2026-11-25 06:39:10] --- set _r7 finished ---
+[2026-11-25 06:39:10] --- set _r8 starting ---
+
+=== normal_sale_r8: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=3 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r8: minute  0/20  replicas=1 desired=1
+  normal_sale_r8: minute  1/20  replicas=8 desired=10
+  normal_sale_r8: minute  2/20  replicas=10 desired=10
+  normal_sale_r8: minute  3/20  replicas=10 desired=10
+  normal_sale_r8: minute  4/20  replicas=10 desired=10
+  normal_sale_r8: minute  5/20  replicas=10 desired=10
+  normal_sale_r8: minute  6/20  replicas=10 desired=10
+  normal_sale_r8: minute  7/20  replicas=10 desired=10
+  normal_sale_r8: minute  8/20  replicas=10 desired=10
+  normal_sale_r8: minute  9/20  replicas=10 desired=10
+  normal_sale_r8: minute 10/20  replicas=10 desired=10
+  normal_sale_r8: minute 11/20  replicas=10 desired=10
+  normal_sale_r8: minute 12/20  replicas=10 desired=10
+  normal_sale_r8: minute 13/20  replicas=10 desired=10
+  normal_sale_r8: minute 14/20  replicas=10 desired=10
+  normal_sale_r8: minute 15/20  replicas=10 desired=10
+  normal_sale_r8: minute 16/20  replicas=10 desired=10
+  normal_sale_r8: minute 17/20  replicas=10 desired=10
+  normal_sale_r8: minute 18/20  replicas=10 desired=10
+  normal_sale_r8: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r8
+
+=== attack_scrape_r8: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r8: minute  0/20  replicas=1 desired=1
+  attack_scrape_r8: minute  1/20  replicas=4 desired=8
+  attack_scrape_r8: minute  2/20  replicas=8 desired=8
+  attack_scrape_r8: minute  3/20  replicas=8 desired=8
+  attack_scrape_r8: minute  4/20  replicas=8 desired=8
+  attack_scrape_r8: minute  5/20  replicas=8 desired=8
+  attack_scrape_r8: minute  6/20  replicas=10 desired=10
+  attack_scrape_r8: minute  7/20  replicas=10 desired=10
+  attack_scrape_r8: minute  8/20  replicas=10 desired=10
+  attack_scrape_r8: minute  9/20  replicas=10 desired=10
+  attack_scrape_r8: minute 10/20  replicas=10 desired=10
+  attack_scrape_r8: minute 11/20  replicas=10 desired=10
+  attack_scrape_r8: minute 12/20  replicas=10 desired=10
+  attack_scrape_r8: minute 13/20  replicas=10 desired=10
+  attack_scrape_r8: minute 14/20  replicas=10 desired=10
+  attack_scrape_r8: minute 15/20  replicas=10 desired=10
+  attack_scrape_r8: minute 16/20  replicas=10 desired=10
+  attack_scrape_r8: minute 17/20  replicas=10 desired=10
+  attack_scrape_r8: minute 18/20  replicas=10 desired=10
+  attack_scrape_r8: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r8
+[2026-11-25 07:33:07] --- set _r8 finished ---
+[2026-11-25 07:33:07] --- set _r9 starting ---
+
+=== normal_sale_r9: background plus one 8 min sustained legitimate peak (labelled normal) (20.0 min, 2 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-780  s  sale1          normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_sale_r9: minute  0/20  replicas=1 desired=1
+  normal_sale_r9: minute  1/20  replicas=6 desired=6
+  normal_sale_r9: minute  2/20  replicas=6 desired=6
+  normal_sale_r9: minute  3/20  replicas=6 desired=6
+  normal_sale_r9: minute  4/20  replicas=6 desired=6
+  normal_sale_r9: minute  5/20  replicas=6 desired=6
+  normal_sale_r9: minute  6/20  replicas=10 desired=10
+  normal_sale_r9: minute  7/20  replicas=10 desired=10
+  normal_sale_r9: minute  8/20  replicas=10 desired=10
+  normal_sale_r9: minute  9/20  replicas=10 desired=10
+  normal_sale_r9: minute 10/20  replicas=10 desired=10
+  normal_sale_r9: minute 11/20  replicas=10 desired=10
+  normal_sale_r9: minute 12/20  replicas=10 desired=10
+  normal_sale_r9: minute 13/20  replicas=10 desired=10
+  normal_sale_r9: minute 14/20  replicas=10 desired=10
+  normal_sale_r9: minute 15/20  replicas=10 desired=10
+  normal_sale_r9: minute 16/20  replicas=10 desired=10
+  normal_sale_r9: minute 17/20  replicas=10 desired=10
+  normal_sale_r9: minute 18/20  replicas=10 desired=10
+  normal_sale_r9: minute 19/20  replicas=7 desired=7
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/normal_sale_r9
+
+=== attack_scrape_r9: background plus two 3 min API-scraping attacks (mid-cost requests) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  scrape1        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+      780-960  s  scrape2        attack workers=4  ms=200  sleep=0.2  ~9.76 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_scrape_r9: minute  0/20  replicas=1 desired=1
+  attack_scrape_r9: minute  1/20  replicas=6 desired=6
+  attack_scrape_r9: minute  2/20  replicas=6 desired=6
+  attack_scrape_r9: minute  3/20  replicas=6 desired=6
+  attack_scrape_r9: minute  4/20  replicas=6 desired=6
+  attack_scrape_r9: minute  5/20  replicas=6 desired=6
+  attack_scrape_r9: minute  6/20  replicas=10 desired=10
+  attack_scrape_r9: minute  7/20  replicas=10 desired=10
+  attack_scrape_r9: minute  8/20  replicas=10 desired=10
+  attack_scrape_r9: minute  9/20  replicas=10 desired=10
+  attack_scrape_r9: minute 10/20  replicas=10 desired=10
+  attack_scrape_r9: minute 11/20  replicas=10 desired=10
+  attack_scrape_r9: minute 12/20  replicas=10 desired=10
+  attack_scrape_r9: minute 13/20  replicas=10 desired=10
+  attack_scrape_r9: minute 14/20  replicas=10 desired=10
+  attack_scrape_r9: minute 15/20  replicas=10 desired=10
+  attack_scrape_r9: minute 16/20  replicas=10 desired=10
+  attack_scrape_r9: minute 17/20  replicas=10 desired=10
+  attack_scrape_r9: minute 18/20  replicas=10 desired=10
+  attack_scrape_r9: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in holdout_results/1_prometheus_metrics/raw_runs/attack_scrape_r9
+[2026-11-25 08:27:14] --- set _r9 finished ---
+[2026-11-25 08:27:14] exporting from Prometheus at a 15 s step (same as the 2.5-hour set)
+[2026-11-25 08:27:15] Prometheus reachable on localhost:9090
+  attack_scrape_full       81 rows  attack rows  24  max replicas 10  max cpu 205%  max req/s 12.9
+  attack_scrape_r2         81 rows  attack rows  24  max replicas 10  max cpu 202%  max req/s 13.2
+  attack_scrape_r3         81 rows  attack rows  24  max replicas 10  max cpu 205%  max req/s 12.4
+  attack_scrape_r4         81 rows  attack rows  24  max replicas 10  max cpu 203%  max req/s 13.0
+  attack_scrape_r5         81 rows  attack rows  24  max replicas 10  max cpu 205%  max req/s 12.9
+  attack_scrape_r6         81 rows  attack rows  24  max replicas 10  max cpu 210%  max req/s 13.2
+  attack_scrape_r7         81 rows  attack rows  24  max replicas 10  max cpu 207%  max req/s 13.0
+  attack_scrape_r8         81 rows  attack rows  24  max replicas 10  max cpu 204%  max req/s 13.1
+  attack_scrape_r9         81 rows  attack rows  24  max replicas 10  max cpu 206%  max req/s 12.6
+  normal_sale_full         81 rows  attack rows   0  max replicas 10  max cpu 81%  max req/s 18.4
+  normal_sale_r2           81 rows  attack rows   0  max replicas 10  max cpu 80%  max req/s 19.2
+  normal_sale_r3           81 rows  attack rows   0  max replicas 10  max cpu 81%  max req/s 19.1
+  normal_sale_r4           81 rows  attack rows   0  max replicas 10  max cpu 79%  max req/s 19.5
+  normal_sale_r5           81 rows  attack rows   0  max replicas 10  max cpu 80%  max req/s 19.2
+  normal_sale_r6           81 rows  attack rows   0  max replicas 10  max cpu 80%  max req/s 19.3
+  normal_sale_r7           81 rows  attack rows   0  max replicas 10  max cpu 79%  max req/s 744.5
+  normal_sale_r8           81 rows  attack rows   0  max replicas 10  max cpu 79%  max req/s 19.0
+  normal_sale_r9           81 rows  attack rows   0  max replicas 10  max cpu 80%  max req/s 19.3
+Wrote holdout_results/2_model_input/dataset.csv: 1530 rows from 18 runs (1458 inside the runs)
+[2026-11-25 08:27:16] === overnight done. Runs: attack_scrape_full attack_scrape_r2 attack_scrape_r3 attack_scrape_r4 attack_scrape_r5 attack_scrape_r6 attack_scrape_r7 attack_scrape_r8 attack_scrape_r9 normal_sale_full normal_sale_r2 normal_sale_r3 normal_sale_r4 normal_sale_r5 normal_sale_r6 normal_sale_r7 normal_sale_r8 normal_sale_r9  ===

@@ -1,0 +1,4 @@
+phase,kind,label,event_id,start,end,workers,ms,sleep,est_rps
+baseline,steady,normal,,1795599776,1795600976,2,40,0.5,3.64
+scrape1,scrape,attack,scrape1,1795600076,1795600256,4,200,0.2,9.76
+scrape2,scrape,attack,scrape2,1795600556,1795600736,4,200,0.2,9.76

@@ -1,0 +1,3 @@
+phase,kind,label,event_id,start,end,workers,ms,sleep,est_rps
+baseline,steady,normal,,1795598154,1795599354,2,40,0.5,3.64
+sale1,sale,normal,,1795598454,1795598934,4,40,0.2,16.0
