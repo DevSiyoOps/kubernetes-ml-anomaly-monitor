@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+nohup.out
+# the first experiment's model is rebuilt only by scoring its test set again; the 7.5-hour models are kept
+2.5_hour_run_results/model/

@@ -1,0 +1,35 @@
+{
+  "run": "attack_scrape_r3",
+  "scenario": "attack_scrape",
+  "description": "background plus two 3 min API-scraping attacks (mid-cost requests)",
+  "start": 1795599776,
+  "end": 1795600976,
+  "duration_s": 1200,
+  "scale": 1.0,
+  "clock": "docker VM (same as Prometheus)",
+  "clock_offset_s": 0.018,
+  "settled_before_start": true,
+  "hpa": {
+    "minReplicas": 1,
+    "maxReplicas": 10,
+    "metrics": [
+      {
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "averageUtilization": 50,
+            "type": "Utilization"
+          }
+        },
+        "type": "Resource"
+      }
+    ],
+    "behavior": null
+  },
+  "app_image": "hpa-app:v3",
+  "load_image": "busybox:1.28",
+  "target_url": "http://hpa-app/work",
+  "synthetic": false,
+  "complete": true,
+  "created_local": "2026-11-25 02:42:06 MST"
+}

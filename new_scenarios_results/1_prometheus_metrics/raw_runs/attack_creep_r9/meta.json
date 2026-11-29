@@ -1,0 +1,35 @@
+{
+  "run": "attack_creep_r9",
+  "scenario": "attack_creep",
+  "description": "background plus a 12 min low-and-slow attack, +1 worker every 2 min",
+  "start": 1795580080,
+  "end": 1795581280,
+  "duration_s": 1200,
+  "scale": 1.0,
+  "clock": "docker VM (same as Prometheus)",
+  "clock_offset_s": 0.019,
+  "settled_before_start": true,
+  "hpa": {
+    "minReplicas": 1,
+    "maxReplicas": 10,
+    "metrics": [
+      {
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "averageUtilization": 50,
+            "type": "Utilization"
+          }
+        },
+        "type": "Resource"
+      }
+    ],
+    "behavior": null
+  },
+  "app_image": "hpa-app:v3",
+  "load_image": "busybox:1.28",
+  "target_url": "http://hpa-app/work",
+  "synthetic": false,
+  "complete": true,
+  "created_local": "2026-11-24 21:13:41 MST"
+}

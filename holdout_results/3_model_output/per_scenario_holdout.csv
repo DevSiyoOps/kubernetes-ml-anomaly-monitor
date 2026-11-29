@@ -1,0 +1,13 @@
+scenario,detector,fpr,recall,f1,episode_recall,latency_mean_s
+attack_scrape,CPU threshold (> 86.8%),0.0,0.8287037037037037,0.9062720225510924,1.0,30.833333333333332
+attack_scrape,Isolation Forest A_original (main),0.010884353741496598,0.8416666666666667,0.9031737666520274,1.0,28.5
+attack_scrape,Isolation Forest B_extended,0.020861678004535145,0.8333333333333334,0.8883374810911042,1.0,30.0
+attack_scrape,One-Class SVM A_original (main),0.0,0.8333333333333334,0.9090909090909091,1.0,30.0
+attack_scrape,One-Class SVM B_extended,0.5918367346938775,0.8055555555555556,0.534437131838894,1.0,35.0
+attack_scrape,"z-score (window 40, k=1.5)",0.024943310657596373,0.5185185185185185,0.6607579239158186,1.0,37.5
+normal_sale,CPU threshold (> 86.8%),0.0,,,,
+normal_sale,Isolation Forest A_original (main),0.36604938271604937,,,,
+normal_sale,Isolation Forest B_extended,0.014506172839506172,,,,
+normal_sale,One-Class SVM A_original (main),0.4074074074074074,,,,
+normal_sale,One-Class SVM B_extended,0.4074074074074074,,,,
+normal_sale,"z-score (window 40, k=1.5)",0.17592592592592593,,,,

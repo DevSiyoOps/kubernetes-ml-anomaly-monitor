@@ -1,0 +1,5 @@
+phase,kind,label,event_id,start,end,workers,ms,sleep,est_rps
+baseline,steady,normal,,1795520280,1795521120,2,40,0.5,3.64
+benign_burst1,benign_burst,normal,,1795520460,1795520505,4,40,0.2,16.0
+benign_burst2,benign_burst,normal,,1795520700,1795520745,4,40,0.2,16.0
+benign_burst3,benign_burst,normal,,1795520940,1795520985,4,40,0.2,16.0

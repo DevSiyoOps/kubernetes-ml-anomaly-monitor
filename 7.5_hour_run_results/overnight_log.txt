@@ -1,0 +1,915 @@
+[2026-11-23 14:04:57] === check only (no load is sent) ===
+[2026-11-23 14:04:57] Docker is not running, starting Docker Desktop
+[2026-11-23 14:05:03] Docker is up
+[2026-11-23 14:05:03] Cluster node Ready
+[2026-11-23 14:05:03] hpa-app and Prometheus ready
+[2026-11-23 14:05:03] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-23 14:05:04] HPA reads CPU: cpu: 2%/50% 1 10 1
+[2026-11-23 14:05:04] run_scenarios.py dry-run OK
+[2026-11-23 14:05:24] STOP: Prometheus port-forward did not come up
+[2026-11-23 14:05:42] === check only (no load is sent) ===
+[2026-11-23 14:05:43] Docker is up
+[2026-11-23 14:05:43] Cluster node Ready
+[2026-11-23 14:05:56] hpa-app and all monitoring pods ready
+[2026-11-23 14:05:56] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-23 14:06:06] HPA reads CPU: cpu: 2%/50% 1 10 1
+[2026-11-23 14:06:06] run_scenarios.py dry-run OK
+[2026-11-23 14:06:07] Prometheus reachable on localhost:9090
+Last 10 minutes, share of rows with a value / max:
+  replicas              5%   max=1
+  desired_replicas      5%   max=1
+  cpu_utilization       7%   max=0.58
+  request_rate        100%   max=0
+  latency_p95_s       100%   max=0
+  inflight            100%   max=0
+  memory_mb            12%   max=41.8
+  net_rx_kbps         100%   max=0.0708
+  net_tx_kbps         100%   max=0.281
+    WARNING check: replicas missing in 95% of rows (is kube-state-metrics up?)
+    WARNING check: request_rate is 0 everywhere: check that app_requests_total returns data in Prometheus
+    WARNING check: cpu_utilization mostly missing (check the container name, should be hpa-app)
+[2026-11-23 14:06:08] === check passed: ready for ./overnight_runs.sh ===
+[2026-11-23 21:34:16] === overnight start: sets _r2 _r3 _r4 (about 2.8 h each) ===
+[2026-11-23 21:34:16] Docker is up
+[2026-11-23 21:34:16] Cluster node Ready
+[2026-11-23 21:34:17] hpa-app and all monitoring pods ready
+[2026-11-23 21:34:17] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-23 21:34:17] HPA reads CPU: cpu: 2%/50% 1 10 1
+[2026-11-23 21:34:17] --- set _r2 starting ---
+
+=== normal_steady_r2: constant background traffic (15.0 min, 1 load segments)
+        0-900  s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_steady_r2: minute  0/15  replicas=1 desired=1
+  normal_steady_r2: minute  1/15  replicas=7 desired=7
+  normal_steady_r2: minute  2/15  replicas=7 desired=7
+  normal_steady_r2: minute  3/15  replicas=7 desired=7
+  normal_steady_r2: minute  4/15  replicas=7 desired=7
+  normal_steady_r2: minute  5/15  replicas=7 desired=7
+  normal_steady_r2: minute  6/15  replicas=7 desired=7
+  normal_steady_r2: minute  7/15  replicas=7 desired=7
+  normal_steady_r2: minute  8/15  replicas=7 desired=7
+  normal_steady_r2: minute  9/15  replicas=7 desired=7
+  normal_steady_r2: minute 10/15  replicas=7 desired=7
+  normal_steady_r2: minute 11/15  replicas=7 desired=7
+  normal_steady_r2: minute 12/15  replicas=7 desired=7
+  normal_steady_r2: minute 13/15  replicas=7 desired=7
+  normal_steady_r2: minute 14/15  replicas=7 desired=7
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_steady_r2
+
+=== normal_ramp_r2: traffic rising to 5x and back in 2 min steps (18.0 min, 9 load segments)
+        0-120  s  ramp1          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      120-240  s  ramp2          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-360  s  ramp3          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      360-480  s  ramp4          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      480-600  s  ramp5          normal workers=5  ms=40   sleep=0.5  ~9.09 req/s
+      600-720  s  ramp6          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      720-840  s  ramp7          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      840-960  s  ramp8          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      960-1080 s  ramp9          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_ramp_r2: minute  0/18  replicas=1 desired=1
+  normal_ramp_r2: minute  1/18  replicas=4 desired=4
+  normal_ramp_r2: minute  2/18  replicas=4 desired=4
+  normal_ramp_r2: minute  3/18  replicas=5 desired=7
+  normal_ramp_r2: minute  4/18  replicas=7 desired=7
+  normal_ramp_r2: minute  5/18  replicas=9 desired=9
+  normal_ramp_r2: minute  6/18  replicas=9 desired=9
+  normal_ramp_r2: minute  7/18  replicas=10 desired=10
+  normal_ramp_r2: minute  8/18  replicas=10 desired=10
+  normal_ramp_r2: minute  9/18  replicas=10 desired=10
+  normal_ramp_r2: minute 10/18  replicas=10 desired=10
+  normal_ramp_r2: minute 11/18  replicas=10 desired=10
+  normal_ramp_r2: minute 12/18  replicas=10 desired=10
+  normal_ramp_r2: minute 13/18  replicas=10 desired=10
+  normal_ramp_r2: minute 14/18  replicas=10 desired=10
+  normal_ramp_r2: minute 15/18  replicas=10 desired=10
+  normal_ramp_r2: minute 16/18  replicas=10 desired=10
+  normal_ramp_r2: minute 17/18  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_ramp_r2
+
+=== normal_wave_r2: traffic cycling 1x-4x every 6 min (20.0 min, 20 load segments)
+        0-60   s  wave1          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+       60-120  s  wave2          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      120-180  s  wave3          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      180-240  s  wave4          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      240-300  s  wave5          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      300-360  s  wave6          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      360-420  s  wave7          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      420-480  s  wave8          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      480-540  s  wave9          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      540-600  s  wave10         normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      600-660  s  wave11         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      660-720  s  wave12         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      720-780  s  wave13         normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      780-840  s  wave14         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      840-900  s  wave15         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      900-960  s  wave16         normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      960-1020 s  wave17         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+     1020-1080 s  wave18         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+     1080-1140 s  wave19         normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+     1140-1200 s  wave20         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=5 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_wave_r2: minute  0/20  replicas=1 desired=1
+  normal_wave_r2: minute  1/20  replicas=2 desired=4
+  normal_wave_r2: minute  2/20  replicas=7 desired=7
+  normal_wave_r2: minute  3/20  replicas=9 desired=9
+  normal_wave_r2: minute  4/20  replicas=10 desired=10
+  normal_wave_r2: minute  5/20  replicas=10 desired=10
+  normal_wave_r2: minute  6/20  replicas=10 desired=10
+  normal_wave_r2: minute  7/20  replicas=10 desired=10
+  normal_wave_r2: minute  8/20  replicas=10 desired=10
+  normal_wave_r2: minute  9/20  replicas=10 desired=10
+  normal_wave_r2: minute 10/20  replicas=10 desired=10
+  normal_wave_r2: minute 11/20  replicas=10 desired=10
+  normal_wave_r2: minute 12/20  replicas=10 desired=10
+  normal_wave_r2: minute 13/20  replicas=10 desired=10
+  normal_wave_r2: minute 14/20  replicas=10 desired=10
+  normal_wave_r2: minute 15/20  replicas=10 desired=10
+  normal_wave_r2: minute 16/20  replicas=10 desired=10
+  normal_wave_r2: minute 17/20  replicas=10 desired=10
+  normal_wave_r2: minute 18/20  replicas=10 desired=10
+  normal_wave_r2: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_wave_r2
+
+=== normal_bursts_r2: background plus three 45 s benign bursts (labelled normal) (14.0 min, 4 load segments)
+        0-840  s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      180-225  s  benign_burst1  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+      420-465  s  benign_burst2  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+      660-705  s  benign_burst3  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=9 min=1
+  waiting for the HPA to settle: current=9 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_bursts_r2: minute  0/14  replicas=1 desired=1
+  normal_bursts_r2: minute  1/14  replicas=6 desired=6
+  normal_bursts_r2: minute  2/14  replicas=6 desired=6
+  normal_bursts_r2: minute  3/14  replicas=6 desired=6
+  normal_bursts_r2: minute  4/14  replicas=10 desired=10
+  normal_bursts_r2: minute  5/14  replicas=10 desired=10
+  normal_bursts_r2: minute  6/14  replicas=10 desired=10
+  normal_bursts_r2: minute  7/14  replicas=10 desired=10
+  normal_bursts_r2: minute  8/14  replicas=10 desired=10
+  normal_bursts_r2: minute  9/14  replicas=10 desired=10
+  normal_bursts_r2: minute 10/14  replicas=10 desired=10
+  normal_bursts_r2: minute 11/14  replicas=10 desired=10
+  normal_bursts_r2: minute 12/14  replicas=10 desired=10
+  normal_bursts_r2: minute 13/14  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_bursts_r2
+
+=== attack_flood_r2: background plus two 3 min request floods (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  flood1         attack workers=16 ms=10   sleep=0    ~800.0 req/s
+      780-960  s  flood2         attack workers=16 ms=10   sleep=0    ~800.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=5 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_flood_r2: minute  0/20  replicas=1 desired=1
+  attack_flood_r2: minute  1/20  replicas=4 desired=6
+  attack_flood_r2: minute  2/20  replicas=8 desired=8
+  attack_flood_r2: minute  3/20  replicas=8 desired=8
+  attack_flood_r2: minute  4/20  replicas=8 desired=8
+  attack_flood_r2: minute  5/20  replicas=8 desired=8
+  attack_flood_r2: minute  6/20  replicas=10 desired=10
+  attack_flood_r2: minute  7/20  replicas=10 desired=10
+  attack_flood_r2: minute  8/20  replicas=10 desired=10
+  attack_flood_r2: minute  9/20  replicas=10 desired=10
+  attack_flood_r2: minute 10/20  replicas=10 desired=10
+  attack_flood_r2: minute 11/20  replicas=10 desired=10
+  attack_flood_r2: minute 12/20  replicas=10 desired=10
+  attack_flood_r2: minute 13/20  replicas=10 desired=10
+  attack_flood_r2: minute 14/20  replicas=10 desired=10
+  attack_flood_r2: minute 15/20  replicas=10 desired=10
+  attack_flood_r2: minute 16/20  replicas=10 desired=10
+  attack_flood_r2: minute 17/20  replicas=10 desired=10
+  attack_flood_r2: minute 18/20  replicas=10 desired=10
+  attack_flood_r2: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_flood_r2
+
+=== attack_heavy_r2: background plus two 3 min expensive-request attacks (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  heavy1         attack workers=3  ms=800  sleep=0.2  ~2.97 req/s
+      780-960  s  heavy2         attack workers=3  ms=800  sleep=0.2  ~2.97 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_heavy_r2: minute  0/20  replicas=1 desired=1
+  attack_heavy_r2: minute  1/20  replicas=4 desired=8
+  attack_heavy_r2: minute  2/20  replicas=10 desired=10
+  attack_heavy_r2: minute  3/20  replicas=10 desired=10
+  attack_heavy_r2: minute  4/20  replicas=10 desired=10
+  attack_heavy_r2: minute  5/20  replicas=10 desired=10
+  attack_heavy_r2: minute  6/20  replicas=10 desired=10
+  attack_heavy_r2: minute  7/20  replicas=10 desired=10
+  attack_heavy_r2: minute  8/20  replicas=10 desired=10
+  attack_heavy_r2: minute  9/20  replicas=10 desired=10
+  attack_heavy_r2: minute 10/20  replicas=10 desired=10
+  attack_heavy_r2: minute 11/20  replicas=10 desired=10
+  attack_heavy_r2: minute 12/20  replicas=10 desired=10
+  attack_heavy_r2: minute 13/20  replicas=10 desired=10
+  attack_heavy_r2: minute 14/20  replicas=10 desired=10
+  attack_heavy_r2: minute 15/20  replicas=10 desired=10
+  attack_heavy_r2: minute 16/20  replicas=10 desired=10
+  attack_heavy_r2: minute 17/20  replicas=10 desired=10
+  attack_heavy_r2: minute 18/20  replicas=10 desired=10
+  attack_heavy_r2: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_heavy_r2
+
+=== attack_yoyo_r2: background plus a 12 min on/off yo-yo attack (17.0 min, 5 load segments)
+        0-1020 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      180-255  s  yoyo_on1       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      360-435  s  yoyo_on2       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      540-615  s  yoyo_on3       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      720-795  s  yoyo_on4       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_yoyo_r2: minute  0/17  replicas=1 desired=1
+  attack_yoyo_r2: minute  1/17  replicas=4 desired=5
+  attack_yoyo_r2: minute  2/17  replicas=9 desired=9
+  attack_yoyo_r2: minute  3/17  replicas=9 desired=9
+  attack_yoyo_r2: minute  4/17  replicas=10 desired=10
+  attack_yoyo_r2: minute  5/17  replicas=10 desired=10
+  attack_yoyo_r2: minute  6/17  replicas=10 desired=10
+  attack_yoyo_r2: minute  7/17  replicas=10 desired=10
+  attack_yoyo_r2: minute  8/17  replicas=10 desired=10
+  attack_yoyo_r2: minute  9/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 10/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 11/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 12/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 13/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 14/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 15/17  replicas=10 desired=10
+  attack_yoyo_r2: minute 16/17  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_yoyo_r2
+[2026-11-24 00:22:34] --- set _r2 finished ---
+[2026-11-24 00:22:34] --- set _r3 starting ---
+
+=== normal_steady_r3: constant background traffic (15.0 min, 1 load segments)
+        0-900  s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_steady_r3: minute  0/15  replicas=1 desired=1
+  normal_steady_r3: minute  1/15  replicas=7 desired=7
+  normal_steady_r3: minute  2/15  replicas=7 desired=7
+  normal_steady_r3: minute  3/15  replicas=7 desired=7
+  normal_steady_r3: minute  4/15  replicas=7 desired=7
+  normal_steady_r3: minute  5/15  replicas=7 desired=7
+  normal_steady_r3: minute  6/15  replicas=7 desired=7
+  normal_steady_r3: minute  7/15  replicas=7 desired=7
+  normal_steady_r3: minute  8/15  replicas=7 desired=7
+  normal_steady_r3: minute  9/15  replicas=7 desired=7
+  normal_steady_r3: minute 10/15  replicas=7 desired=7
+  normal_steady_r3: minute 11/15  replicas=7 desired=7
+  normal_steady_r3: minute 12/15  replicas=7 desired=7
+  normal_steady_r3: minute 13/15  replicas=7 desired=7
+  normal_steady_r3: minute 14/15  replicas=7 desired=7
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_steady_r3
+
+=== normal_ramp_r3: traffic rising to 5x and back in 2 min steps (18.0 min, 9 load segments)
+        0-120  s  ramp1          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      120-240  s  ramp2          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-360  s  ramp3          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      360-480  s  ramp4          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      480-600  s  ramp5          normal workers=5  ms=40   sleep=0.5  ~9.09 req/s
+      600-720  s  ramp6          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      720-840  s  ramp7          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      840-960  s  ramp8          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      960-1080 s  ramp9          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_ramp_r3: minute  0/18  replicas=1 desired=1
+  normal_ramp_r3: minute  1/18  replicas=4 desired=4
+  normal_ramp_r3: minute  2/18  replicas=4 desired=4
+  normal_ramp_r3: minute  3/18  replicas=8 desired=8
+  normal_ramp_r3: minute  4/18  replicas=8 desired=8
+  normal_ramp_r3: minute  5/18  replicas=10 desired=10
+  normal_ramp_r3: minute  6/18  replicas=10 desired=10
+  normal_ramp_r3: minute  7/18  replicas=10 desired=10
+  normal_ramp_r3: minute  8/18  replicas=10 desired=10
+  normal_ramp_r3: minute  9/18  replicas=10 desired=10
+  normal_ramp_r3: minute 10/18  replicas=10 desired=10
+  normal_ramp_r3: minute 11/18  replicas=10 desired=10
+  normal_ramp_r3: minute 12/18  replicas=10 desired=10
+  normal_ramp_r3: minute 13/18  replicas=10 desired=10
+  normal_ramp_r3: minute 14/18  replicas=10 desired=10
+  normal_ramp_r3: minute 15/18  replicas=10 desired=10
+  normal_ramp_r3: minute 16/18  replicas=10 desired=10
+  normal_ramp_r3: minute 17/18  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_ramp_r3
+
+=== normal_wave_r3: traffic cycling 1x-4x every 6 min (20.0 min, 20 load segments)
+        0-60   s  wave1          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+       60-120  s  wave2          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      120-180  s  wave3          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      180-240  s  wave4          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      240-300  s  wave5          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      300-360  s  wave6          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      360-420  s  wave7          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      420-480  s  wave8          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      480-540  s  wave9          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      540-600  s  wave10         normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      600-660  s  wave11         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      660-720  s  wave12         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      720-780  s  wave13         normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      780-840  s  wave14         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      840-900  s  wave15         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      900-960  s  wave16         normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      960-1020 s  wave17         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+     1020-1080 s  wave18         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+     1080-1140 s  wave19         normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+     1140-1200 s  wave20         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=9 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=5 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_wave_r3: minute  0/20  replicas=1 desired=1
+  normal_wave_r3: minute  1/20  replicas=4 desired=4
+  normal_wave_r3: minute  2/20  replicas=6 desired=7
+  normal_wave_r3: minute  3/20  replicas=9 desired=9
+  normal_wave_r3: minute  4/20  replicas=10 desired=10
+  normal_wave_r3: minute  5/20  replicas=10 desired=10
+  normal_wave_r3: minute  6/20  replicas=10 desired=10
+  normal_wave_r3: minute  7/20  replicas=10 desired=10
+  normal_wave_r3: minute  8/20  replicas=10 desired=10
+  normal_wave_r3: minute  9/20  replicas=10 desired=10
+  normal_wave_r3: minute 10/20  replicas=10 desired=10
+  normal_wave_r3: minute 11/20  replicas=10 desired=10
+  normal_wave_r3: minute 12/20  replicas=10 desired=10
+  normal_wave_r3: minute 13/20  replicas=10 desired=10
+  normal_wave_r3: minute 14/20  replicas=10 desired=10
+  normal_wave_r3: minute 15/20  replicas=10 desired=10
+  normal_wave_r3: minute 16/20  replicas=10 desired=10
+  normal_wave_r3: minute 17/20  replicas=10 desired=10
+  normal_wave_r3: minute 18/20  replicas=10 desired=10
+  normal_wave_r3: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_wave_r3
+
+=== normal_bursts_r3: background plus three 45 s benign bursts (labelled normal) (14.0 min, 4 load segments)
+        0-840  s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      180-225  s  benign_burst1  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+      420-465  s  benign_burst2  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+      660-705  s  benign_burst3  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=9 desired=8 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=4 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_bursts_r3: minute  0/14  replicas=1 desired=1
+  normal_bursts_r3: minute  1/14  replicas=4 desired=8
+  normal_bursts_r3: minute  2/14  replicas=10 desired=10
+  normal_bursts_r3: minute  3/14  replicas=10 desired=10
+  normal_bursts_r3: minute  4/14  replicas=10 desired=10
+  normal_bursts_r3: minute  5/14  replicas=10 desired=10
+  normal_bursts_r3: minute  6/14  replicas=10 desired=10
+  normal_bursts_r3: minute  7/14  replicas=10 desired=10
+  normal_bursts_r3: minute  8/14  replicas=10 desired=10
+  normal_bursts_r3: minute  9/14  replicas=10 desired=10
+  normal_bursts_r3: minute 10/14  replicas=10 desired=10
+  normal_bursts_r3: minute 11/14  replicas=10 desired=10
+  normal_bursts_r3: minute 12/14  replicas=10 desired=10
+  normal_bursts_r3: minute 13/14  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_bursts_r3
+
+=== attack_flood_r3: background plus two 3 min request floods (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  flood1         attack workers=16 ms=10   sleep=0    ~800.0 req/s
+      780-960  s  flood2         attack workers=16 ms=10   sleep=0    ~800.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_flood_r3: minute  0/20  replicas=1 desired=1
+  attack_flood_r3: minute  1/20  replicas=6 desired=8
+  attack_flood_r3: minute  2/20  replicas=8 desired=8
+  attack_flood_r3: minute  3/20  replicas=8 desired=8
+  attack_flood_r3: minute  4/20  replicas=8 desired=8
+  attack_flood_r3: minute  5/20  replicas=8 desired=8
+  attack_flood_r3: minute  6/20  replicas=10 desired=10
+  attack_flood_r3: minute  7/20  replicas=10 desired=10
+  attack_flood_r3: minute  8/20  replicas=10 desired=10
+  attack_flood_r3: minute  9/20  replicas=10 desired=10
+  attack_flood_r3: minute 10/20  replicas=10 desired=10
+  attack_flood_r3: minute 11/20  replicas=10 desired=10
+  attack_flood_r3: minute 12/20  replicas=10 desired=10
+  attack_flood_r3: minute 13/20  replicas=10 desired=10
+  attack_flood_r3: minute 14/20  replicas=10 desired=10
+  attack_flood_r3: minute 15/20  replicas=10 desired=10
+  attack_flood_r3: minute 16/20  replicas=10 desired=10
+  attack_flood_r3: minute 17/20  replicas=10 desired=10
+  attack_flood_r3: minute 18/20  replicas=10 desired=10
+  attack_flood_r3: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_flood_r3
+
+=== attack_heavy_r3: background plus two 3 min expensive-request attacks (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  heavy1         attack workers=3  ms=800  sleep=0.2  ~2.97 req/s
+      780-960  s  heavy2         attack workers=3  ms=800  sleep=0.2  ~2.97 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_heavy_r3: minute  0/20  replicas=1 desired=1
+  attack_heavy_r3: minute  1/20  replicas=4 desired=5
+  attack_heavy_r3: minute  2/20  replicas=10 desired=10
+  attack_heavy_r3: minute  3/20  replicas=10 desired=10
+  attack_heavy_r3: minute  4/20  replicas=10 desired=10
+  attack_heavy_r3: minute  5/20  replicas=10 desired=10
+  attack_heavy_r3: minute  6/20  replicas=10 desired=10
+  attack_heavy_r3: minute  7/20  replicas=10 desired=10
+  attack_heavy_r3: minute  8/20  replicas=10 desired=10
+  attack_heavy_r3: minute  9/20  replicas=10 desired=10
+  attack_heavy_r3: minute 10/20  replicas=10 desired=10
+  attack_heavy_r3: minute 11/20  replicas=10 desired=10
+  attack_heavy_r3: minute 12/20  replicas=10 desired=10
+  attack_heavy_r3: minute 13/20  replicas=10 desired=10
+  attack_heavy_r3: minute 14/20  replicas=10 desired=10
+  attack_heavy_r3: minute 15/20  replicas=10 desired=10
+  attack_heavy_r3: minute 16/20  replicas=10 desired=10
+  attack_heavy_r3: minute 17/20  replicas=10 desired=10
+  attack_heavy_r3: minute 18/20  replicas=10 desired=10
+  attack_heavy_r3: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_heavy_r3
+
+=== attack_yoyo_r3: background plus a 12 min on/off yo-yo attack (17.0 min, 5 load segments)
+        0-1020 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      180-255  s  yoyo_on1       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      360-435  s  yoyo_on2       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      540-615  s  yoyo_on3       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      720-795  s  yoyo_on4       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_yoyo_r3: minute  0/17  replicas=1 desired=1
+  attack_yoyo_r3: minute  1/17  replicas=6 desired=6
+  attack_yoyo_r3: minute  2/17  replicas=6 desired=6
+  attack_yoyo_r3: minute  3/17  replicas=6 desired=6
+  attack_yoyo_r3: minute  4/17  replicas=10 desired=10
+  attack_yoyo_r3: minute  5/17  replicas=10 desired=10
+  attack_yoyo_r3: minute  6/17  replicas=10 desired=10
+  attack_yoyo_r3: minute  7/17  replicas=10 desired=10
+  attack_yoyo_r3: minute  8/17  replicas=10 desired=10
+  attack_yoyo_r3: minute  9/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 10/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 11/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 12/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 13/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 14/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 15/17  replicas=10 desired=10
+  attack_yoyo_r3: minute 16/17  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_yoyo_r3
+[2026-11-24 03:16:01] --- set _r3 finished ---
+[2026-11-24 03:16:01] --- set _r4 starting ---
+
+=== normal_steady_r4: constant background traffic (15.0 min, 1 load segments)
+        0-900  s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_steady_r4: minute  0/15  replicas=1 desired=1
+  normal_steady_r4: minute  1/15  replicas=4 desired=8
+  normal_steady_r4: minute  2/15  replicas=8 desired=8
+  normal_steady_r4: minute  3/15  replicas=8 desired=8
+  normal_steady_r4: minute  4/15  replicas=8 desired=8
+  normal_steady_r4: minute  5/15  replicas=8 desired=8
+  normal_steady_r4: minute  6/15  replicas=8 desired=8
+  normal_steady_r4: minute  7/15  replicas=8 desired=8
+  normal_steady_r4: minute  8/15  replicas=8 desired=8
+  normal_steady_r4: minute  9/15  replicas=8 desired=8
+  normal_steady_r4: minute 10/15  replicas=8 desired=8
+  normal_steady_r4: minute 11/15  replicas=7 desired=7
+  normal_steady_r4: minute 12/15  replicas=7 desired=7
+  normal_steady_r4: minute 13/15  replicas=7 desired=7
+  normal_steady_r4: minute 14/15  replicas=7 desired=7
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_steady_r4
+
+=== normal_ramp_r4: traffic rising to 5x and back in 2 min steps (18.0 min, 9 load segments)
+        0-120  s  ramp1          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      120-240  s  ramp2          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-360  s  ramp3          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      360-480  s  ramp4          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      480-600  s  ramp5          normal workers=5  ms=40   sleep=0.5  ~9.09 req/s
+      600-720  s  ramp6          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      720-840  s  ramp7          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      840-960  s  ramp8          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      960-1080 s  ramp9          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_ramp_r4: minute  0/18  replicas=1 desired=1
+  normal_ramp_r4: minute  1/18  replicas=4 desired=4
+  normal_ramp_r4: minute  2/18  replicas=4 desired=4
+  normal_ramp_r4: minute  3/18  replicas=6 desired=6
+  normal_ramp_r4: minute  4/18  replicas=6 desired=6
+  normal_ramp_r4: minute  5/18  replicas=8 desired=8
+  normal_ramp_r4: minute  6/18  replicas=10 desired=10
+  normal_ramp_r4: minute  7/18  replicas=10 desired=10
+  normal_ramp_r4: minute  8/18  replicas=10 desired=10
+  normal_ramp_r4: minute  9/18  replicas=10 desired=10
+  normal_ramp_r4: minute 10/18  replicas=10 desired=10
+  normal_ramp_r4: minute 11/18  replicas=10 desired=10
+  normal_ramp_r4: minute 12/18  replicas=10 desired=10
+  normal_ramp_r4: minute 13/18  replicas=10 desired=10
+  normal_ramp_r4: minute 14/18  replicas=10 desired=10
+  normal_ramp_r4: minute 15/18  replicas=10 desired=10
+  normal_ramp_r4: minute 16/18  replicas=10 desired=10
+  normal_ramp_r4: minute 17/18  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_ramp_r4
+
+=== normal_wave_r4: traffic cycling 1x-4x every 6 min (20.0 min, 20 load segments)
+        0-60   s  wave1          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+       60-120  s  wave2          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      120-180  s  wave3          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      180-240  s  wave4          normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      240-300  s  wave5          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      300-360  s  wave6          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      360-420  s  wave7          normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      420-480  s  wave8          normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      480-540  s  wave9          normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      540-600  s  wave10         normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      600-660  s  wave11         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      660-720  s  wave12         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      720-780  s  wave13         normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+      780-840  s  wave14         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      840-900  s  wave15         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+      900-960  s  wave16         normal workers=4  ms=40   sleep=0.5  ~7.27 req/s
+      960-1020 s  wave17         normal workers=3  ms=40   sleep=0.5  ~5.45 req/s
+     1020-1080 s  wave18         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+     1080-1140 s  wave19         normal workers=1  ms=40   sleep=0.5  ~1.82 req/s
+     1140-1200 s  wave20         normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=9 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=5 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=4 desired=4 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_wave_r4: minute  0/20  replicas=1 desired=1
+  normal_wave_r4: minute  1/20  replicas=4 desired=4
+  normal_wave_r4: minute  2/20  replicas=7 desired=7
+  normal_wave_r4: minute  3/20  replicas=9 desired=9
+  normal_wave_r4: minute  4/20  replicas=10 desired=10
+  normal_wave_r4: minute  5/20  replicas=10 desired=10
+  normal_wave_r4: minute  6/20  replicas=10 desired=10
+  normal_wave_r4: minute  7/20  replicas=10 desired=10
+  normal_wave_r4: minute  8/20  replicas=10 desired=10
+  normal_wave_r4: minute  9/20  replicas=10 desired=10
+  normal_wave_r4: minute 10/20  replicas=10 desired=10
+  normal_wave_r4: minute 11/20  replicas=10 desired=10
+  normal_wave_r4: minute 12/20  replicas=10 desired=10
+  normal_wave_r4: minute 13/20  replicas=10 desired=10
+  normal_wave_r4: minute 14/20  replicas=10 desired=10
+  normal_wave_r4: minute 15/20  replicas=10 desired=10
+  normal_wave_r4: minute 16/20  replicas=10 desired=10
+  normal_wave_r4: minute 17/20  replicas=10 desired=10
+  normal_wave_r4: minute 18/20  replicas=10 desired=10
+  normal_wave_r4: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_wave_r4
+
+=== normal_bursts_r4: background plus three 45 s benign bursts (labelled normal) (14.0 min, 4 load segments)
+        0-840  s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      180-225  s  benign_burst1  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+      420-465  s  benign_burst2  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+      660-705  s  benign_burst3  normal workers=4  ms=40   sleep=0.2  ~16.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=9 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_bursts_r4: minute  0/14  replicas=1 desired=1
+  normal_bursts_r4: minute  1/14  replicas=4 desired=7
+  normal_bursts_r4: minute  2/14  replicas=10 desired=10
+  normal_bursts_r4: minute  3/14  replicas=10 desired=10
+  normal_bursts_r4: minute  4/14  replicas=10 desired=10
+  normal_bursts_r4: minute  5/14  replicas=10 desired=10
+  normal_bursts_r4: minute  6/14  replicas=10 desired=10
+  normal_bursts_r4: minute  7/14  replicas=10 desired=10
+  normal_bursts_r4: minute  8/14  replicas=10 desired=10
+  normal_bursts_r4: minute  9/14  replicas=10 desired=10
+  normal_bursts_r4: minute 10/14  replicas=10 desired=10
+  normal_bursts_r4: minute 11/14  replicas=10 desired=10
+  normal_bursts_r4: minute 12/14  replicas=10 desired=10
+  normal_bursts_r4: minute 13/14  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/normal_bursts_r4
+
+=== attack_flood_r4: background plus two 3 min request floods (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  flood1         attack workers=16 ms=10   sleep=0    ~800.0 req/s
+      780-960  s  flood2         attack workers=16 ms=10   sleep=0    ~800.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=5 desired=2 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_flood_r4: minute  0/20  replicas=1 desired=1
+  attack_flood_r4: minute  1/20  replicas=4 desired=6
+  attack_flood_r4: minute  2/20  replicas=6 desired=6
+  attack_flood_r4: minute  3/20  replicas=7 desired=7
+  attack_flood_r4: minute  4/20  replicas=7 desired=7
+  attack_flood_r4: minute  5/20  replicas=7 desired=7
+  attack_flood_r4: minute  6/20  replicas=10 desired=10
+  attack_flood_r4: minute  7/20  replicas=10 desired=10
+  attack_flood_r4: minute  8/20  replicas=10 desired=10
+  attack_flood_r4: minute  9/20  replicas=10 desired=10
+  attack_flood_r4: minute 10/20  replicas=10 desired=10
+  attack_flood_r4: minute 11/20  replicas=10 desired=10
+  attack_flood_r4: minute 12/20  replicas=10 desired=10
+  attack_flood_r4: minute 13/20  replicas=10 desired=10
+  attack_flood_r4: minute 14/20  replicas=10 desired=10
+  attack_flood_r4: minute 15/20  replicas=10 desired=10
+  attack_flood_r4: minute 16/20  replicas=10 desired=10
+  attack_flood_r4: minute 17/20  replicas=10 desired=10
+  attack_flood_r4: minute 18/20  replicas=10 desired=10
+  attack_flood_r4: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_flood_r4
+
+=== attack_heavy_r4: background plus two 3 min expensive-request attacks (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      300-480  s  heavy1         attack workers=3  ms=800  sleep=0.2  ~2.97 req/s
+      780-960  s  heavy2         attack workers=3  ms=800  sleep=0.2  ~2.97 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_heavy_r4: minute  0/20  replicas=1 desired=1
+  attack_heavy_r4: minute  1/20  replicas=3 desired=6
+  attack_heavy_r4: minute  2/20  replicas=7 desired=7
+  attack_heavy_r4: minute  3/20  replicas=7 desired=7
+  attack_heavy_r4: minute  4/20  replicas=7 desired=7
+  attack_heavy_r4: minute  5/20  replicas=7 desired=7
+  attack_heavy_r4: minute  6/20  replicas=10 desired=10
+  attack_heavy_r4: minute  7/20  replicas=10 desired=10
+  attack_heavy_r4: minute  8/20  replicas=10 desired=10
+  attack_heavy_r4: minute  9/20  replicas=10 desired=10
+  attack_heavy_r4: minute 10/20  replicas=10 desired=10
+  attack_heavy_r4: minute 11/20  replicas=10 desired=10
+  attack_heavy_r4: minute 12/20  replicas=10 desired=10
+  attack_heavy_r4: minute 13/20  replicas=10 desired=10
+  attack_heavy_r4: minute 14/20  replicas=10 desired=10
+  attack_heavy_r4: minute 15/20  replicas=10 desired=10
+  attack_heavy_r4: minute 16/20  replicas=10 desired=10
+  attack_heavy_r4: minute 17/20  replicas=10 desired=10
+  attack_heavy_r4: minute 18/20  replicas=10 desired=10
+  attack_heavy_r4: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_heavy_r4
+
+=== attack_yoyo_r4: background plus a 12 min on/off yo-yo attack (17.0 min, 5 load segments)
+        0-1020 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      180-255  s  yoyo_on1       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      360-435  s  yoyo_on2       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      540-615  s  yoyo_on3       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+      720-795  s  yoyo_on4       attack workers=10 ms=40   sleep=0    ~200.0 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_yoyo_r4: minute  0/17  replicas=1 desired=1
+  attack_yoyo_r4: minute  1/17  replicas=8 desired=9
+  attack_yoyo_r4: minute  2/17  replicas=9 desired=9
+  attack_yoyo_r4: minute  3/17  replicas=9 desired=9
+  attack_yoyo_r4: minute  4/17  replicas=10 desired=10
+  attack_yoyo_r4: minute  5/17  replicas=10 desired=10
+  attack_yoyo_r4: minute  6/17  replicas=10 desired=10
+  attack_yoyo_r4: minute  7/17  replicas=10 desired=10
+  attack_yoyo_r4: minute  8/17  replicas=10 desired=10
+  attack_yoyo_r4: minute  9/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 10/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 11/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 12/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 13/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 14/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 15/17  replicas=10 desired=10
+  attack_yoyo_r4: minute 16/17  replicas=10 desired=10
+  done. Labels and meta in 7.5_hour_run_results/1_prometheus_metrics/raw_runs/attack_yoyo_r4
+[2026-11-24 06:10:25] --- set _r4 finished ---
+[2026-11-24 06:10:25] exporting from Prometheus at a 15 s step (same as the 2.5-hour set)
+[2026-11-24 06:10:26] Prometheus reachable on localhost:9090
+  attack_flood_r2          81 rows  attack rows  24  max replicas 10  max cpu 621%  max req/s 590.0
+  attack_flood_r3          81 rows  attack rows  24  max replicas 10  max cpu 629%  max req/s 599.6
+  attack_flood_r4          81 rows  attack rows  24  max replicas 10  max cpu 633%  max req/s 625.0
+  attack_heavy_r2          81 rows  attack rows  24  max replicas 10  max cpu 243%  max req/s 6.4
+  attack_heavy_r3          81 rows  attack rows  24  max replicas 10  max cpu 242%  max req/s 6.5
+  attack_heavy_r4          81 rows  attack rows  24  max replicas 10  max cpu 238%  max req/s 6.5
+  attack_yoyo_r2           69 rows  attack rows  41  max replicas 10  max cpu 613%  max req/s 188.5
+  attack_yoyo_r3           69 rows  attack rows  41  max replicas 10  max cpu 612%  max req/s 189.0
+  attack_yoyo_r4           69 rows  attack rows  41  max replicas 10  max cpu 615%  max req/s 179.2
+  normal_bursts_r2         57 rows  attack rows   0  max replicas 10  max cpu 68%  max req/s 16.1
+  normal_bursts_r3         57 rows  attack rows   0  max replicas 10  max cpu 68%  max req/s 16.2
+  normal_bursts_r4         57 rows  attack rows   0  max replicas 10  max cpu 67%  max req/s 16.3
+  normal_ramp_r2           73 rows  attack rows   0  max replicas 10  max cpu 36%  max req/s 9.2
+  normal_ramp_r3           73 rows  attack rows   0  max replicas 10  max cpu 36%  max req/s 8.5
+  normal_ramp_r4           73 rows  attack rows   0  max replicas 10  max cpu 36%  max req/s 8.9
+  normal_steady_r2         61 rows  attack rows   0  max replicas 7  max cpu 16%  max req/s 3.5
+  normal_steady_r3         61 rows  attack rows   0  max replicas 7  max cpu 16%  max req/s 3.7
+  normal_steady_r4         61 rows  attack rows   0  max replicas 8  max cpu 16%  max req/s 3.7
+  normal_wave_r2           81 rows  attack rows   0  max replicas 10  max cpu 28%  max req/s 7.0
+  normal_wave_r3           81 rows  attack rows   0  max replicas 10  max cpu 29%  max req/s 6.8
+  normal_wave_r4           81 rows  attack rows   0  max replicas 10  max cpu 29%  max req/s 7.1
+Wrote 7.5_hour_run_results/2_model_input/dataset.csv: 1593 rows from 21 runs (1509 inside the runs)
+[2026-11-24 06:10:27] === overnight done. Runs: attack_flood_r2 attack_flood_r3 attack_flood_r4 attack_heavy_r2 attack_heavy_r3 attack_heavy_r4 attack_yoyo_r2 attack_yoyo_r3 attack_yoyo_r4 normal_bursts_r2 normal_bursts_r3 normal_bursts_r4 normal_ramp_r2 normal_ramp_r3 normal_ramp_r4 normal_steady_r2 normal_steady_r3 normal_steady_r4 normal_wave_r2 normal_wave_r3 normal_wave_r4  ===

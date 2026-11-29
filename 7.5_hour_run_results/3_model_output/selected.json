@@ -1,0 +1,25 @@
+{
+  "features": "A_original",
+  "feature_list": [
+    "replicas",
+    "cpu_utilization",
+    "request_rate"
+  ],
+  "contamination": 0.01,
+  "ocsvm_nu": 0.01,
+  "ocsvm_gamma": 0.03,
+  "grace_s": 60,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "data": "2.5_hour_run_results/2_model_input/dataset.csv,7.5_hour_run_results/2_model_input/dataset.csv,new_scenarios_results/2_model_input/dataset.csv",
+  "synthetic": false,
+  "cpu_threshold": 86.79804990172411,
+  "z_window": 40,
+  "z_k": 1.5,
+  "chosen_on": "2026-11-24 22:31"
+}

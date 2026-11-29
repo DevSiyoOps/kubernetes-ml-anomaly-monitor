@@ -1,0 +1,2 @@
+detector,precision,recall,f1,fpr,tp,fp,fn,tn,roc_auc,avg_precision,episodes,episodes_detected,episode_recall,latency_mean_s,latency_max_s
+Isolation Forest,0.7838064713064712,0.7692307692307693,0.7764236732259989,0.10615384615384615,50.0,13.8,15.0,116.2,0.8453491124260356,0.7699805119690641,3.0,3.0,1.0,15.0,15.0

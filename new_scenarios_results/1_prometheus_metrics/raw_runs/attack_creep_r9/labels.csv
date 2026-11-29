@@ -1,0 +1,8 @@
+phase,kind,label,event_id,start,end,workers,ms,sleep,est_rps
+baseline,steady,normal,,1795580080,1795581280,2,40,0.5,3.64
+creep1,creep,attack,creep1,1795580320,1795581040,1,100,0.05,6.25
+creep2,creep,attack,creep1,1795580440,1795581040,1,100,0.05,6.25
+creep3,creep,attack,creep1,1795580560,1795581040,1,100,0.05,6.25
+creep4,creep,attack,creep1,1795580680,1795581040,1,100,0.05,6.25
+creep5,creep,attack,creep1,1795580800,1795581040,1,100,0.05,6.25
+creep6,creep,attack,creep1,1795580920,1795581040,1,100,0.05,6.25

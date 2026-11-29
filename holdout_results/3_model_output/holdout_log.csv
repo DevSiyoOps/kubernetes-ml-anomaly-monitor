@@ -1,0 +1,2 @@
+when,runs,rows,f1 Isolation Forest A_original (main),f1 One-Class SVM A_original (main),f1 CPU threshold (> 86.8%),"f1 z-score (window 40, k=1.5)",f1 Isolation Forest B_extended,f1 One-Class SVM B_extended
+2026-11-25 09:00:54,17,1377,0.5752,0.5455,0.9063,0.4945,0.8683,0.3803
