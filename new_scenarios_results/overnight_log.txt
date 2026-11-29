@@ -1,0 +1,1391 @@
+[2026-11-24 09:10:22] === overnight start: scenarios 'new', sets _full _r2 _r3 _r4, results in new_scenarios_results ===
+[2026-11-24 09:10:22] Docker is up
+[2026-11-24 09:10:23] Cluster node Ready
+[2026-11-24 09:10:23] hpa-app and all monitoring pods ready
+[2026-11-24 09:10:23] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-24 09:10:23] HPA reads CPU: cpu: 26%/50% 1 10 10
+[2026-11-24 09:10:23] --- set _full starting ---
+
+=== normal_batch_full: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=2 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_full: minute  0/20  replicas=1 desired=1
+  normal_batch_full: minute  1/20  replicas=5 desired=5
+  normal_batch_full: minute  2/20  replicas=7 desired=7
+  normal_batch_full: minute  3/20  replicas=7 desired=7
+  normal_batch_full: minute  4/20  replicas=7 desired=7
+  normal_batch_full: minute  5/20  replicas=10 desired=10
+  normal_batch_full: minute  6/20  replicas=10 desired=10
+  normal_batch_full: minute  7/20  replicas=10 desired=10
+  normal_batch_full: minute  8/20  replicas=10 desired=10
+  normal_batch_full: minute  9/20  replicas=10 desired=10
+  normal_batch_full: minute 10/20  replicas=10 desired=10
+  normal_batch_full: minute 11/20  replicas=10 desired=10
+  normal_batch_full: minute 12/20  replicas=10 desired=10
+  normal_batch_full: minute 13/20  replicas=10 desired=10
+  normal_batch_full: minute 14/20  replicas=10 desired=10
+  normal_batch_full: minute 15/20  replicas=10 desired=10
+  normal_batch_full: minute 16/20  replicas=10 desired=10
+  normal_batch_full: minute 17/20  replicas=10 desired=10
+  normal_batch_full: minute 18/20  replicas=10 desired=10
+  normal_batch_full: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_full
+
+=== attack_creep_full: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_full: minute  0/20  replicas=1 desired=1
+  attack_creep_full: minute  1/20  replicas=6 desired=6
+  attack_creep_full: minute  2/20  replicas=7 desired=7
+  attack_creep_full: minute  3/20  replicas=7 desired=7
+  attack_creep_full: minute  4/20  replicas=7 desired=7
+  attack_creep_full: minute  5/20  replicas=10 desired=10
+  attack_creep_full: minute 17/20  replicas=10 desired=10
+  attack_creep_full: minute 18/20  replicas=10 desired=10
+  attack_creep_full: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_full
+[2026-11-24 10:04:23] --- set _full finished ---
+[2026-11-24 10:04:23] --- set _r2 starting ---
+
+=== normal_batch_r2: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=5 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r2: minute  0/20  replicas=1 desired=1
+  normal_batch_r2: minute  1/20  replicas=4 desired=7
+  normal_batch_r2: minute  2/20  replicas=7 desired=7
+  normal_batch_r2: minute  3/20  replicas=7 desired=7
+  normal_batch_r2: minute  4/20  replicas=7 desired=7
+  normal_batch_r2: minute  5/20  replicas=10 desired=10
+  normal_batch_r2: minute  6/20  replicas=10 desired=10
+  normal_batch_r2: minute  7/20  replicas=10 desired=10
+  normal_batch_r2: minute  8/20  replicas=10 desired=10
+  normal_batch_r2: minute  9/20  replicas=10 desired=10
+  normal_batch_r2: minute 10/20  replicas=10 desired=10
+  normal_batch_r2: minute 11/20  replicas=10 desired=10
+  normal_batch_r2: minute 12/20  replicas=10 desired=10
+  normal_batch_r2: minute 13/20  replicas=10 desired=10
+  normal_batch_r2: minute 14/20  replicas=10 desired=10
+  normal_batch_r2: minute 15/20  replicas=10 desired=10
+  normal_batch_r2: minute 16/20  replicas=10 desired=10
+  normal_batch_r2: minute 17/20  replicas=10 desired=10
+  normal_batch_r2: minute 18/20  replicas=10 desired=10
+  normal_batch_r2: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r2
+
+=== attack_creep_r2: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r2: minute  0/20  replicas=1 desired=1
+  attack_creep_r2: minute  1/20  replicas=6 desired=6
+  attack_creep_r2: minute  2/20  replicas=6 desired=6
+  attack_creep_r2: minute  3/20  replicas=8 desired=8
+  attack_creep_r2: minute  4/20  replicas=8 desired=8
+  attack_creep_r2: minute  5/20  replicas=10 desired=10
+  attack_creep_r2: minute  6/20  replicas=10 desired=10
+  attack_creep_r2: minute  7/20  replicas=10 desired=10
+  attack_creep_r2: minute  8/20  replicas=10 desired=10
+  attack_creep_r2: minute  9/20  replicas=10 desired=10
+  attack_creep_r2: minute 10/20  replicas=10 desired=10
+  attack_creep_r2: minute 11/20  replicas=10 desired=10
+  attack_creep_r2: minute 12/20  replicas=10 desired=10
+  attack_creep_r2: minute 13/20  replicas=10 desired=10
+  attack_creep_r2: minute 14/20  replicas=10 desired=10
+  attack_creep_r2: minute 15/20  replicas=10 desired=10
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  attack_creep_r2: minute 16/20  replicas=None desired=None
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  attack_creep_r2: minute 17/20  replicas=None desired=None
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  attack_creep_r2: minute 18/20  replicas=None desired=None
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  attack_creep_r2: minute 19/20  replicas=None desired=None
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r2
+[2026-11-24 10:58:29] --- set _r2 finished ---
+[2026-11-24 10:58:29] --- set _r3 starting ---
+
+=== normal_batch_r3: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: HPA did not settle within 900s, starting anyway (noted in meta.json)
+  warning: could not read the clock of hpa-lab-control-plane (could not convert string to float: ''); assuming offset 0
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+Traceback (most recent call last):
+  File "run_scenarios.py", line 382, in <module>
+    main()
+    ~~~~^^
+  File "run_scenarios.py", line 373, in main
+    run_one(current, args)
+    ~~~~~~~^^^^^^^^^^^^^^^
+  File "run_scenarios.py", line 307, in run_one
+    names = create_pods(run, segs, t0, dry_run=False)
+  File "run_scenarios.py", line 251, in create_pods
+    kubectl(*cmd)
+    ~~~~~~~^^^^^^
+  File "run_scenarios.py", line 163, in kubectl
+    raise RuntimeError(f"{' '.join(cmd)} failed: {(r.stderr or '').strip()}")
+RuntimeError: kubectl -n default run lg-normal-batch-r3-0 --image=busybox:1.28 --restart=Never --image-pull-policy=IfNotPresent --labels=role=loadgen,run=normal-batch-r3 --command -- sh -c while [ "$(date +%s)" -lt 1795544064 ]; do sleep 1; done; i=0; while [ $i -lt 2 ]; do (while [ "$(date +%s)" -lt 1795545264 ]; do wget -q -O /dev/null -T 10 "http://hpa-app/work?ms=40"; sleep 0.5; done) & i=$((i+1)); done; wait failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+[2026-11-24 11:13:33] --- set _r3 FAILED (exit 1), continuing with the next set ---
+[2026-11-24 11:13:33] Docker is not running, starting Docker Desktop
+[2026-11-24 11:13:39] Docker started; waiting 90 s for the cluster to restart (pod status is stale until then)
+[2026-11-24 11:15:09] Docker is up
+[2026-11-24 11:20:12] STOP: kind cluster hpa-lab is not Ready
+[2026-11-24 11:20:12] first batch exited, starting _r5-_r9
+[2026-11-24 11:20:12] === overnight start: scenarios 'new', sets _r5 _r6 _r7 _r8 _r9, results in new_scenarios_results ===
+[2026-11-24 11:20:13] Docker is not running, starting Docker Desktop
+[2026-11-24 11:20:18] Docker started; waiting 90 s for the cluster to restart (pod status is stale until then)
+[2026-11-24 11:21:48] Docker is up
+[2026-11-24 11:21:48] Cluster node Ready
+[2026-11-24 11:21:49] hpa-app and all monitoring pods ready
+[2026-11-24 11:21:49] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-24 11:21:49] HPA reads CPU: cpu: 2%/50% 1 10 10
+[2026-11-24 11:21:49] --- set _r5 starting ---
+
+=== normal_batch_r5: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  waiting for the HPA to settle: current=None desired=None min=1
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+  warning: HPA did not settle within 900s, starting anyway (noted in meta.json)
+  warning: could not read the clock of hpa-lab-control-plane (could not convert string to float: ''); assuming offset 0
+  warning: could not read HPA hpa-app: kubectl -n default get hpa hpa-app -o json failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+Traceback (most recent call last):
+  File "run_scenarios.py", line 382, in <module>
+    main()
+    ~~~~^^
+  File "run_scenarios.py", line 373, in main
+    run_one(current, args)
+    ~~~~~~~^^^^^^^^^^^^^^^
+  File "run_scenarios.py", line 307, in run_one
+    names = create_pods(run, segs, t0, dry_run=False)
+  File "run_scenarios.py", line 251, in create_pods
+    kubectl(*cmd)
+    ~~~~~~~^^^^^^
+  File "run_scenarios.py", line 163, in kubectl
+    raise RuntimeError(f"{' '.join(cmd)} failed: {(r.stderr or '').strip()}")
+RuntimeError: kubectl -n default run lg-normal-batch-r5-0 --image=busybox:1.28 --restart=Never --image-pull-policy=IfNotPresent --labels=role=loadgen,run=normal-batch-r5 --command -- sh -c while [ "$(date +%s)" -lt 1795545461 ]; do sleep 1; done; i=0; while [ $i -lt 2 ]; do (while [ "$(date +%s)" -lt 1795546661 ]; do wget -q -O /dev/null -T 10 "http://hpa-app/work?ms=40"; sleep 0.5; done) & i=$((i+1)); done; wait failed: The connection to the server 127.0.0.1:50048 was refused - did you specify the right host or port?
+[2026-11-24 11:36:50] --- set _r5 FAILED (exit 1), continuing with the next set ---
+[2026-11-24 11:36:51] Docker is not running, starting Docker Desktop
+[2026-11-24 11:36:56] Docker started; waiting 90 s for the cluster to restart (pod status is stale until then)
+[2026-11-24 11:38:26] Docker is up
+[2026-11-24 11:38:26] Cluster node Ready
+[2026-11-24 11:38:27] hpa-app and all monitoring pods ready
+[2026-11-24 11:38:27] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-24 11:38:27] HPA reads CPU: cpu: 2%/50% 1 10 10
+[2026-11-24 11:38:27] --- set _r6 starting ---
+
+=== normal_batch_r6: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r6: minute  0/20  replicas=1 desired=1
+  normal_batch_r6: minute  1/20  replicas=4 desired=6
+  normal_batch_r6: minute  2/20  replicas=6 desired=6
+  normal_batch_r6: minute  3/20  replicas=6 desired=7
+  normal_batch_r6: minute  4/20  replicas=7 desired=7
+  normal_batch_r6: minute  5/20  replicas=10 desired=10
+  normal_batch_r6: minute  6/20  replicas=10 desired=10
+  normal_batch_r6: minute  7/20  replicas=10 desired=10
+  normal_batch_r6: minute  8/20  replicas=10 desired=10
+  normal_batch_r6: minute  9/20  replicas=10 desired=10
+  normal_batch_r6: minute 10/20  replicas=10 desired=10
+  normal_batch_r6: minute 11/20  replicas=10 desired=10
+  normal_batch_r6: minute 12/20  replicas=10 desired=10
+  normal_batch_r6: minute 13/20  replicas=10 desired=10
+  normal_batch_r6: minute 14/20  replicas=10 desired=10
+  normal_batch_r6: minute 15/20  replicas=10 desired=10
+  normal_batch_r6: minute 16/20  replicas=10 desired=10
+  normal_batch_r6: minute 17/20  replicas=10 desired=10
+  normal_batch_r6: minute 18/20  replicas=10 desired=10
+[2026-11-24 12:02:27] batch _r6-_r9 exited, redoing _r2 _r3 _r4 _r5
+[2026-11-24 12:02:27] === overnight start: scenarios 'new', sets _r2 _r3 _r4 _r5, results in new_scenarios_results ===
+[2026-11-24 12:02:27] Docker is up
+[2026-11-24 12:02:27] Cluster node Ready
+[2026-11-24 12:02:27] hpa-app and all monitoring pods ready
+[2026-11-24 12:02:27] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-24 12:02:28] HPA reads CPU: cpu: 32%/50% 1 10 10
+[2026-11-24 12:02:28] --- set _r2 starting ---
+
+=== normal_batch_r2: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r2 already exists; use --suffix for a repeat or --overwrite to replace it. Skipped.
+
+=== attack_creep_r2: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  normal_batch_r6: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r6
+
+=== attack_creep_r6: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=5 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r6: minute  0/20  replicas=1 desired=1
+  attack_creep_r6: minute  1/20  replicas=6 desired=6
+  attack_creep_r6: minute  2/20  replicas=7 desired=7
+  attack_creep_r6: minute  3/20  replicas=7 desired=7
+  attack_creep_r6: minute  4/20  replicas=7 desired=7
+  attack_creep_r6: minute  5/20  replicas=10 desired=10
+  attack_creep_r6: minute  6/20  replicas=10 desired=10
+  attack_creep_r6: minute  7/20  replicas=10 desired=10
+  attack_creep_r6: minute  8/20  replicas=10 desired=10
+  attack_creep_r6: minute  9/20  replicas=10 desired=10
+  attack_creep_r6: minute 10/20  replicas=10 desired=10
+  attack_creep_r6: minute 11/20  replicas=10 desired=10
+  attack_creep_r6: minute 12/20  replicas=10 desired=10
+  attack_creep_r6: minute 13/20  replicas=10 desired=10
+  attack_creep_r6: minute 14/20  replicas=10 desired=10
+  attack_creep_r6: minute 15/20  replicas=10 desired=10
+  attack_creep_r6: minute 16/20  replicas=10 desired=10
+  attack_creep_r6: minute 17/20  replicas=10 desired=10
+  attack_creep_r6: minute 18/20  replicas=10 desired=10
+  attack_creep_r6: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r6
+[2026-11-24 12:31:23] --- set _r6 finished ---
+[2026-11-24 12:31:23] --- set _r7 starting ---
+
+=== normal_batch_r7: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+[2026-11-24 12:31:29] stopped by request after attack_creep_r6 (laptop hot); resume ~15:45
+[2026-11-24 15:02:07] === overnight start: scenarios 'new', sets _full _r2 _r3 _r4 _r5 _r6 _r7 _r8 _r9, results in new_scenarios_results ===
+[2026-11-24 15:02:07] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:02:37] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:03:07] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:03:37] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:04:07] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:04:37] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:05:07] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:05:37] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:06:07] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:06:37] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:07:08] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:07:38] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:08:08] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:08:38] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:09:08] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:09:38] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:10:08] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:10:38] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:11:08] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:11:38] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:14:54] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:16:33] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:19:36] on battery: plug in the charger (waiting up to 20 min)
+[2026-11-24 15:19:40] still on battery at 15:19; replaced with a waiter that starts the batch when the charger is plugged in
+[2026-11-24 15:20:20] charger detected, starting batch
+[2026-11-24 15:20:20] === overnight start: scenarios 'new', sets _full _r2 _r3 _r4 _r5 _r6 _r7 _r8 _r9, results in new_scenarios_results ===
+[2026-11-24 15:20:20] On AC power
+[2026-11-24 15:20:21] Docker is up
+[2026-11-24 15:20:21] Cluster node Ready
+[2026-11-24 15:20:22] hpa-app and all monitoring pods ready
+[2026-11-24 15:20:22] Pod CPU request 50m, HPA 1-10 pods: same setup as the 2.5-hour set
+[2026-11-24 15:20:22] HPA reads CPU: cpu: 2%/50% 1 10 1
+[2026-11-24 15:20:22] --- set _full starting ---
+
+=== normal_batch_full: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_full already exists; use --suffix for a repeat or --overwrite to replace it. Skipped.
+
+=== attack_creep_full: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_full: minute  0/20  replicas=1 desired=1
+  attack_creep_full: minute  1/20  replicas=6 desired=7
+  attack_creep_full: minute  2/20  replicas=7 desired=7
+  attack_creep_full: minute  3/20  replicas=7 desired=7
+  attack_creep_full: minute  4/20  replicas=7 desired=7
+  attack_creep_full: minute  5/20  replicas=10 desired=10
+  attack_creep_full: minute  6/20  replicas=10 desired=10
+  attack_creep_full: minute  7/20  replicas=10 desired=10
+  attack_creep_full: minute  8/20  replicas=10 desired=10
+  attack_creep_full: minute  9/20  replicas=10 desired=10
+  attack_creep_full: minute 10/20  replicas=10 desired=10
+  attack_creep_full: minute 11/20  replicas=10 desired=10
+  attack_creep_full: minute 12/20  replicas=10 desired=10
+  attack_creep_full: minute 13/20  replicas=10 desired=10
+  attack_creep_full: minute 14/20  replicas=10 desired=10
+  attack_creep_full: minute 15/20  replicas=10 desired=10
+  attack_creep_full: minute 16/20  replicas=10 desired=10
+  attack_creep_full: minute 17/20  replicas=10 desired=10
+  attack_creep_full: minute 18/20  replicas=10 desired=10
+  attack_creep_full: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_full
+[2026-11-24 15:41:53] --- set _full finished ---
+[2026-11-24 15:41:53] --- set _r2 starting ---
+
+=== normal_batch_r2: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r2 already exists; use --suffix for a repeat or --overwrite to replace it. Skipped.
+
+=== attack_creep_r2: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=3 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r2: minute  0/20  replicas=1 desired=1
+  attack_creep_r2: minute  1/20  replicas=4 desired=6
+  attack_creep_r2: minute  2/20  replicas=10 desired=10
+  attack_creep_r2: minute  3/20  replicas=10 desired=10
+  attack_creep_r2: minute  4/20  replicas=10 desired=10
+  attack_creep_r2: minute  5/20  replicas=10 desired=10
+  attack_creep_r2: minute  6/20  replicas=10 desired=10
+  attack_creep_r2: minute  7/20  replicas=10 desired=10
+  attack_creep_r2: minute  8/20  replicas=10 desired=10
+  attack_creep_r2: minute  9/20  replicas=10 desired=10
+  attack_creep_r2: minute 10/20  replicas=10 desired=10
+  attack_creep_r2: minute 11/20  replicas=10 desired=10
+  attack_creep_r2: minute 12/20  replicas=10 desired=10
+  attack_creep_r2: minute 13/20  replicas=10 desired=10
+  attack_creep_r2: minute 14/20  replicas=10 desired=10
+  attack_creep_r2: minute 15/20  replicas=10 desired=10
+  attack_creep_r2: minute 16/20  replicas=10 desired=10
+  attack_creep_r2: minute 17/20  replicas=10 desired=10
+  attack_creep_r2: minute 18/20  replicas=10 desired=10
+  attack_creep_r2: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r2
+[2026-11-24 16:09:13] --- set _r2 finished ---
+[2026-11-24 16:09:13] --- set _r3 starting ---
+
+=== normal_batch_r3: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=4 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r3: minute  0/20  replicas=1 desired=1
+  normal_batch_r3: minute  1/20  replicas=4 desired=6
+  normal_batch_r3: minute  2/20  replicas=8 desired=8
+  normal_batch_r3: minute  3/20  replicas=8 desired=8
+  normal_batch_r3: minute  4/20  replicas=8 desired=8
+  normal_batch_r3: minute  5/20  replicas=10 desired=10
+  normal_batch_r3: minute  6/20  replicas=10 desired=10
+  normal_batch_r3: minute  7/20  replicas=10 desired=10
+  normal_batch_r3: minute  8/20  replicas=10 desired=10
+  normal_batch_r3: minute  9/20  replicas=10 desired=10
+  normal_batch_r3: minute 10/20  replicas=10 desired=10
+  normal_batch_r3: minute 11/20  replicas=10 desired=10
+  normal_batch_r3: minute 12/20  replicas=10 desired=10
+  normal_batch_r3: minute 13/20  replicas=10 desired=10
+  normal_batch_r3: minute 14/20  replicas=10 desired=10
+  normal_batch_r3: minute 15/20  replicas=10 desired=10
+  normal_batch_r3: minute 16/20  replicas=10 desired=10
+  normal_batch_r3: minute 17/20  replicas=10 desired=10
+  normal_batch_r3: minute 18/20  replicas=10 desired=10
+  normal_batch_r3: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r3
+
+=== attack_creep_r3: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=9 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r3: minute  0/20  replicas=1 desired=1
+  attack_creep_r3: minute  1/20  replicas=8 desired=8
+  attack_creep_r3: minute  2/20  replicas=8 desired=8
+  attack_creep_r3: minute  3/20  replicas=8 desired=8
+  attack_creep_r3: minute  4/20  replicas=8 desired=8
+  attack_creep_r3: minute  5/20  replicas=10 desired=10
+  attack_creep_r3: minute  6/20  replicas=10 desired=10
+  attack_creep_r3: minute  7/20  replicas=10 desired=10
+  attack_creep_r3: minute  8/20  replicas=10 desired=10
+  attack_creep_r3: minute  9/20  replicas=10 desired=10
+  attack_creep_r3: minute 10/20  replicas=10 desired=10
+  attack_creep_r3: minute 11/20  replicas=10 desired=10
+  attack_creep_r3: minute 12/20  replicas=10 desired=10
+  attack_creep_r3: minute 13/20  replicas=10 desired=10
+  attack_creep_r3: minute 14/20  replicas=10 desired=10
+  attack_creep_r3: minute 15/20  replicas=10 desired=10
+  attack_creep_r3: minute 16/20  replicas=10 desired=10
+  attack_creep_r3: minute 17/20  replicas=10 desired=10
+  attack_creep_r3: minute 18/20  replicas=10 desired=10
+  attack_creep_r3: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r3
+[2026-11-24 17:03:27] --- set _r3 finished ---
+[2026-11-24 17:03:27] --- set _r4 starting ---
+
+=== normal_batch_r4: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=5 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r4: minute  0/20  replicas=1 desired=1
+  normal_batch_r4: minute  1/20  replicas=4 desired=8
+  normal_batch_r4: minute  2/20  replicas=9 desired=9
+  normal_batch_r4: minute  3/20  replicas=9 desired=9
+  normal_batch_r4: minute  4/20  replicas=9 desired=9
+  normal_batch_r4: minute  5/20  replicas=10 desired=10
+  normal_batch_r4: minute  6/20  replicas=10 desired=10
+  normal_batch_r4: minute  7/20  replicas=10 desired=10
+  normal_batch_r4: minute  8/20  replicas=10 desired=10
+  normal_batch_r4: minute  9/20  replicas=10 desired=10
+  normal_batch_r4: minute 10/20  replicas=10 desired=10
+  normal_batch_r4: minute 11/20  replicas=10 desired=10
+  normal_batch_r4: minute 12/20  replicas=10 desired=10
+  normal_batch_r4: minute 13/20  replicas=10 desired=10
+  normal_batch_r4: minute 14/20  replicas=10 desired=10
+  normal_batch_r4: minute 15/20  replicas=10 desired=10
+  normal_batch_r4: minute 16/20  replicas=10 desired=10
+  normal_batch_r4: minute 17/20  replicas=10 desired=10
+  normal_batch_r4: minute 18/20  replicas=10 desired=10
+  normal_batch_r4: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r4
+
+=== attack_creep_r4: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=3 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r4: minute  0/20  replicas=1 desired=1
+  attack_creep_r4: minute  1/20  replicas=6 desired=6
+  attack_creep_r4: minute  2/20  replicas=7 desired=7
+  attack_creep_r4: minute  3/20  replicas=7 desired=7
+  attack_creep_r4: minute  4/20  replicas=7 desired=7
+  attack_creep_r4: minute  5/20  replicas=10 desired=10
+  attack_creep_r4: minute  6/20  replicas=10 desired=10
+  attack_creep_r4: minute  7/20  replicas=10 desired=10
+  attack_creep_r4: minute  8/20  replicas=10 desired=10
+  attack_creep_r4: minute  9/20  replicas=10 desired=10
+  attack_creep_r4: minute 10/20  replicas=10 desired=10
+  attack_creep_r4: minute 11/20  replicas=10 desired=10
+  attack_creep_r4: minute 12/20  replicas=10 desired=10
+  attack_creep_r4: minute 13/20  replicas=10 desired=10
+  attack_creep_r4: minute 14/20  replicas=10 desired=10
+  attack_creep_r4: minute 15/20  replicas=10 desired=10
+  attack_creep_r4: minute 16/20  replicas=10 desired=10
+  attack_creep_r4: minute 17/20  replicas=10 desired=10
+  attack_creep_r4: minute 18/20  replicas=10 desired=10
+  attack_creep_r4: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r4
+[2026-11-24 17:57:30] --- set _r4 finished ---
+[2026-11-24 17:57:30] --- set _r5 starting ---
+
+=== normal_batch_r5: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=6 desired=6 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r5: minute  0/20  replicas=1 desired=1
+  normal_batch_r5: minute  1/20  replicas=4 desired=7
+  normal_batch_r5: minute  2/20  replicas=7 desired=7
+  normal_batch_r5: minute  3/20  replicas=7 desired=7
+  normal_batch_r5: minute  4/20  replicas=7 desired=7
+  normal_batch_r5: minute  5/20  replicas=10 desired=10
+  normal_batch_r5: minute  6/20  replicas=10 desired=10
+  normal_batch_r5: minute  7/20  replicas=10 desired=10
+  normal_batch_r5: minute  8/20  replicas=10 desired=10
+  normal_batch_r5: minute  9/20  replicas=10 desired=10
+  normal_batch_r5: minute 10/20  replicas=10 desired=10
+  normal_batch_r5: minute 11/20  replicas=10 desired=10
+  normal_batch_r5: minute 12/20  replicas=10 desired=10
+  normal_batch_r5: minute 13/20  replicas=10 desired=10
+  normal_batch_r5: minute 14/20  replicas=10 desired=10
+  normal_batch_r5: minute 15/20  replicas=10 desired=10
+  normal_batch_r5: minute 16/20  replicas=10 desired=10
+  normal_batch_r5: minute 17/20  replicas=10 desired=10
+  normal_batch_r5: minute 18/20  replicas=10 desired=10
+  normal_batch_r5: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r5
+
+=== attack_creep_r5: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=3 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r5: minute  0/20  replicas=1 desired=1
+  attack_creep_r5: minute  1/20  replicas=6 desired=6
+  attack_creep_r5: minute  2/20  replicas=8 desired=8
+  attack_creep_r5: minute  3/20  replicas=8 desired=8
+  attack_creep_r5: minute  4/20  replicas=8 desired=8
+  attack_creep_r5: minute  5/20  replicas=10 desired=10
+  attack_creep_r5: minute  6/20  replicas=10 desired=10
+  attack_creep_r5: minute  7/20  replicas=10 desired=10
+  attack_creep_r5: minute  8/20  replicas=10 desired=10
+  attack_creep_r5: minute  9/20  replicas=10 desired=10
+  attack_creep_r5: minute 10/20  replicas=10 desired=10
+  attack_creep_r5: minute 11/20  replicas=10 desired=10
+  attack_creep_r5: minute 12/20  replicas=10 desired=10
+  attack_creep_r5: minute 13/20  replicas=10 desired=10
+  attack_creep_r5: minute 14/20  replicas=10 desired=10
+  attack_creep_r5: minute 15/20  replicas=10 desired=10
+  attack_creep_r5: minute 16/20  replicas=10 desired=10
+  attack_creep_r5: minute 17/20  replicas=10 desired=10
+  attack_creep_r5: minute 18/20  replicas=10 desired=10
+  attack_creep_r5: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r5
+[2026-11-24 18:51:32] --- set _r5 finished ---
+[2026-11-24 18:51:32] --- set _r6 starting ---
+
+=== normal_batch_r6: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r6 already exists; use --suffix for a repeat or --overwrite to replace it. Skipped.
+
+=== attack_creep_r6: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r6 already exists; use --suffix for a repeat or --overwrite to replace it. Skipped.
+[2026-11-24 18:51:32] --- set _r6 finished ---
+[2026-11-24 18:51:32] --- set _r7 starting ---
+
+=== normal_batch_r7: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r7: minute  0/20  replicas=1 desired=1
+  normal_batch_r7: minute  1/20  replicas=6 desired=9
+  normal_batch_r7: minute  2/20  replicas=9 desired=9
+  normal_batch_r7: minute  3/20  replicas=9 desired=9
+  normal_batch_r7: minute  4/20  replicas=9 desired=9
+  normal_batch_r7: minute  5/20  replicas=10 desired=10
+  normal_batch_r7: minute  6/20  replicas=10 desired=10
+  normal_batch_r7: minute  7/20  replicas=10 desired=10
+  normal_batch_r7: minute  8/20  replicas=10 desired=10
+  normal_batch_r7: minute  9/20  replicas=10 desired=10
+  normal_batch_r7: minute 10/20  replicas=10 desired=10
+  normal_batch_r7: minute 11/20  replicas=10 desired=10
+  normal_batch_r7: minute 12/20  replicas=10 desired=10
+  normal_batch_r7: minute 13/20  replicas=10 desired=10
+  normal_batch_r7: minute 14/20  replicas=10 desired=10
+  normal_batch_r7: minute 15/20  replicas=10 desired=10
+  normal_batch_r7: minute 16/20  replicas=10 desired=10
+  normal_batch_r7: minute 17/20  replicas=10 desired=10
+  normal_batch_r7: minute 18/20  replicas=10 desired=10
+  normal_batch_r7: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r7
+
+=== attack_creep_r7: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=5 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r7: minute  0/20  replicas=1 desired=1
+  attack_creep_r7: minute  1/20  replicas=6 desired=6
+  attack_creep_r7: minute  2/20  replicas=6 desired=6
+  attack_creep_r7: minute  3/20  replicas=7 desired=7
+  attack_creep_r7: minute  4/20  replicas=7 desired=7
+  attack_creep_r7: minute  5/20  replicas=10 desired=10
+  attack_creep_r7: minute  6/20  replicas=10 desired=10
+  attack_creep_r7: minute  7/20  replicas=10 desired=10
+  attack_creep_r7: minute  8/20  replicas=10 desired=10
+  attack_creep_r7: minute  9/20  replicas=10 desired=10
+  attack_creep_r7: minute 10/20  replicas=10 desired=10
+  attack_creep_r7: minute 11/20  replicas=10 desired=10
+  attack_creep_r7: minute 12/20  replicas=10 desired=10
+  attack_creep_r7: minute 13/20  replicas=10 desired=10
+  attack_creep_r7: minute 14/20  replicas=10 desired=10
+  attack_creep_r7: minute 15/20  replicas=10 desired=10
+  attack_creep_r7: minute 16/20  replicas=10 desired=10
+  attack_creep_r7: minute 17/20  replicas=10 desired=10
+  attack_creep_r7: minute 18/20  replicas=10 desired=10
+  attack_creep_r7: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r7
+[2026-11-24 19:45:50] --- set _r7 finished ---
+[2026-11-24 19:45:50] --- set _r8 starting ---
+
+=== normal_batch_r8: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r8: minute  0/20  replicas=1 desired=1
+  normal_batch_r8: minute  1/20  replicas=6 desired=6
+  normal_batch_r8: minute  2/20  replicas=6 desired=6
+  normal_batch_r8: minute  3/20  replicas=7 desired=7
+  normal_batch_r8: minute  4/20  replicas=7 desired=7
+  normal_batch_r8: minute  5/20  replicas=10 desired=10
+  normal_batch_r8: minute  6/20  replicas=10 desired=10
+  normal_batch_r8: minute  7/20  replicas=10 desired=10
+  normal_batch_r8: minute  8/20  replicas=10 desired=10
+  normal_batch_r8: minute  9/20  replicas=10 desired=10
+  normal_batch_r8: minute 10/20  replicas=10 desired=10
+  normal_batch_r8: minute 11/20  replicas=10 desired=10
+  normal_batch_r8: minute 12/20  replicas=10 desired=10
+  normal_batch_r8: minute 13/20  replicas=10 desired=10
+  normal_batch_r8: minute 14/20  replicas=10 desired=10
+  normal_batch_r8: minute 15/20  replicas=10 desired=10
+  normal_batch_r8: minute 16/20  replicas=10 desired=10
+  normal_batch_r8: minute 17/20  replicas=10 desired=10
+  normal_batch_r8: minute 18/20  replicas=10 desired=10
+  normal_batch_r8: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r8
+
+=== attack_creep_r8: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=5 desired=2 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r8: minute  0/20  replicas=1 desired=1
+  attack_creep_r8: minute  1/20  replicas=7 desired=8
+  attack_creep_r8: minute  2/20  replicas=8 desired=8
+  attack_creep_r8: minute  3/20  replicas=8 desired=8
+  attack_creep_r8: minute  4/20  replicas=8 desired=8
+  attack_creep_r8: minute  5/20  replicas=10 desired=10
+  attack_creep_r8: minute  6/20  replicas=10 desired=10
+  attack_creep_r8: minute  7/20  replicas=10 desired=10
+  attack_creep_r8: minute  8/20  replicas=10 desired=10
+  attack_creep_r8: minute  9/20  replicas=10 desired=10
+  attack_creep_r8: minute 10/20  replicas=10 desired=10
+  attack_creep_r8: minute 11/20  replicas=10 desired=10
+  attack_creep_r8: minute 12/20  replicas=10 desired=10
+  attack_creep_r8: minute 13/20  replicas=10 desired=10
+  attack_creep_r8: minute 14/20  replicas=10 desired=10
+  attack_creep_r8: minute 15/20  replicas=10 desired=10
+  attack_creep_r8: minute 16/20  replicas=10 desired=10
+  attack_creep_r8: minute 17/20  replicas=10 desired=10
+  attack_creep_r8: minute 18/20  replicas=10 desired=10
+  attack_creep_r8: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r8
+[2026-11-24 20:40:23] --- set _r8 finished ---
+[2026-11-24 20:40:23] --- set _r9 starting ---
+
+=== normal_batch_r9: background plus two 4 min batch jobs of 1 s requests (labelled normal) (20.0 min, 3 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-480  s  batch1         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+      720-960  s  batch2         normal workers=1  ms=1000 sleep=0.5  ~0.66 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=8 desired=8 min=1
+  waiting for the HPA to settle: current=7 desired=6 min=1
+  waiting for the HPA to settle: current=2 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  normal_batch_r9: minute  0/20  replicas=1 desired=1
+  normal_batch_r9: minute  1/20  replicas=4 desired=7
+  normal_batch_r9: minute  2/20  replicas=10 desired=10
+  normal_batch_r9: minute  3/20  replicas=10 desired=10
+  normal_batch_r9: minute  4/20  replicas=10 desired=10
+  normal_batch_r9: minute  5/20  replicas=10 desired=10
+  normal_batch_r9: minute  6/20  replicas=10 desired=10
+  normal_batch_r9: minute  7/20  replicas=10 desired=10
+  normal_batch_r9: minute  8/20  replicas=10 desired=10
+  normal_batch_r9: minute  9/20  replicas=10 desired=10
+  normal_batch_r9: minute 10/20  replicas=10 desired=10
+  normal_batch_r9: minute 11/20  replicas=10 desired=10
+  normal_batch_r9: minute 12/20  replicas=10 desired=10
+  normal_batch_r9: minute 13/20  replicas=10 desired=10
+  normal_batch_r9: minute 14/20  replicas=10 desired=10
+  normal_batch_r9: minute 15/20  replicas=10 desired=10
+  normal_batch_r9: minute 16/20  replicas=10 desired=10
+  normal_batch_r9: minute 17/20  replicas=10 desired=10
+  normal_batch_r9: minute 18/20  replicas=10 desired=10
+  normal_batch_r9: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/normal_batch_r9
+
+=== attack_creep_r9: background plus a 12 min low-and-slow attack, +1 worker every 2 min (20.0 min, 7 load segments)
+        0-1200 s  baseline       normal workers=2  ms=40   sleep=0.5  ~3.64 req/s
+      240-960  s  creep1         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      360-960  s  creep2         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      480-960  s  creep3         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      600-960  s  creep4         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      720-960  s  creep5         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+      840-960  s  creep6         attack workers=1  ms=100  sleep=0.05 ~6.25 req/s
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=10 desired=10 min=1
+  waiting for the HPA to settle: current=8 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=7 desired=7 min=1
+  waiting for the HPA to settle: current=5 desired=1 min=1
+  waiting for the HPA to settle: current=1 desired=1 min=1
+  HPA settled at 1 replica(s)
+  attack_creep_r9: minute  0/20  replicas=1 desired=1
+  attack_creep_r9: minute  1/20  replicas=4 desired=7
+  attack_creep_r9: minute  2/20  replicas=8 desired=8
+  attack_creep_r9: minute  3/20  replicas=8 desired=8
+  attack_creep_r9: minute  4/20  replicas=8 desired=8
+  attack_creep_r9: minute  5/20  replicas=10 desired=10
+  attack_creep_r9: minute  6/20  replicas=10 desired=10
+  attack_creep_r9: minute  7/20  replicas=10 desired=10
+  attack_creep_r9: minute  8/20  replicas=10 desired=10
+  attack_creep_r9: minute  9/20  replicas=10 desired=10
+  attack_creep_r9: minute 10/20  replicas=10 desired=10
+  attack_creep_r9: minute 11/20  replicas=10 desired=10
+  attack_creep_r9: minute 12/20  replicas=10 desired=10
+  attack_creep_r9: minute 13/20  replicas=10 desired=10
+  attack_creep_r9: minute 14/20  replicas=10 desired=10
+  attack_creep_r9: minute 15/20  replicas=10 desired=10
+  attack_creep_r9: minute 16/20  replicas=10 desired=10
+  attack_creep_r9: minute 17/20  replicas=10 desired=10
+  attack_creep_r9: minute 18/20  replicas=10 desired=10
+  attack_creep_r9: minute 19/20  replicas=10 desired=10
+  done. Labels and meta in new_scenarios_results/1_prometheus_metrics/raw_runs/attack_creep_r9
+[2026-11-24 21:34:40] --- set _r9 finished ---
+[2026-11-24 21:34:40] exporting from Prometheus at a 15 s step (same as the 2.5-hour set)
+[2026-11-24 21:34:41] Prometheus reachable on localhost:9090
+  attack_creep_full        81 rows  attack rows  48  max replicas 10  max cpu 354%  max req/s 40.9
+  attack_creep_r2          81 rows  attack rows  48  max replicas 10  max cpu 349%  max req/s 40.2
+  attack_creep_r3          81 rows  attack rows  48  max replicas 10  max cpu 348%  max req/s 39.5
+  attack_creep_r4          81 rows  attack rows  48  max replicas 10  max cpu 349%  max req/s 38.1
+  attack_creep_r5          81 rows  attack rows  48  max replicas 10  max cpu 357%  max req/s 39.9
+  attack_creep_r6          81 rows  attack rows  48  max replicas 10  max cpu 346%  max req/s 39.9
+  attack_creep_r7          81 rows  attack rows  48  max replicas 10  max cpu 352%  max req/s 39.1
+  attack_creep_r8          81 rows  attack rows  48  max replicas 10  max cpu 349%  max req/s 38.7
+  attack_creep_r9          81 rows  attack rows  48  max replicas 10  max cpu 350%  max req/s 39.2
+  normal_batch_full        81 rows  attack rows   0  max replicas 10  max cpu 85%  max req/s 4.2
+  normal_batch_r2          81 rows  attack rows   0  max replicas 10  max cpu 87%  max req/s 4.3
+  normal_batch_r3          81 rows  attack rows   0  max replicas 10  max cpu 88%  max req/s 4.2
+  normal_batch_r4          81 rows  attack rows   0  max replicas 10  max cpu 88%  max req/s 4.2
+  normal_batch_r5          81 rows  attack rows   0  max replicas 10  max cpu 85%  max req/s 4.3
+  normal_batch_r6          81 rows  attack rows   0  max replicas 10  max cpu 88%  max req/s 4.3
+  normal_batch_r7          81 rows  attack rows   0  max replicas 10  max cpu 89%  max req/s 4.2
+  normal_batch_r8          81 rows  attack rows   0  max replicas 10  max cpu 86%  max req/s 4.2
+  normal_batch_r9          81 rows  attack rows   0  max replicas 10  max cpu 90%  max req/s 4.3
+Wrote new_scenarios_results/2_model_input/dataset.csv: 1530 rows from 18 runs (1458 inside the runs)
+[2026-11-24 21:34:43] === overnight done. Runs: attack_creep_full attack_creep_r2 attack_creep_r3 attack_creep_r4 attack_creep_r5 attack_creep_r6 attack_creep_r7 attack_creep_r8 attack_creep_r9 normal_batch_full normal_batch_r2 normal_batch_r3 normal_batch_r4 normal_batch_r5 normal_batch_r6 normal_batch_r7 normal_batch_r8 normal_batch_r9  ===

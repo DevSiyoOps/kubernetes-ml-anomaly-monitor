@@ -1,0 +1,2 @@
+when,data,features,contamination,f1_iforest,f1_cpu,f1_z,ocsvm_nu,f1_ocsvm
+2026-11-24 23:52:33,"2.5_hour_run_results/2_model_input/dataset.csv,7.5_hour_run_results/2_model_input/dataset.csv,new_scenarios_results/2_model_input/dataset.csv",A_original,0.01,0.6016494914495543,0.8314606741573033,0.4852941176470589,0.01,0.768
