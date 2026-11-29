@@ -1,26 +1,33 @@
 # Project handoff: Kubernetes HPA anomaly detection (SENG 5070)
 
-As of 2026-11-17 · Siya Grover (individual project)
+As of 2026-11-29 · Siya Grover (individual project)
 
 ## 1. Summary and status
 
 **Question:** when the Kubernetes autoscaler (HPA) adds pods, was it real traffic or an attack?
 
-**Method:** an Isolation Forest (unsupervised anomaly detection, scikit-learn) learns what normal
-cluster behaviour looks like from Prometheus metrics, then flags 15-second snapshots that do not fit.
+**Method:** unsupervised detectors (Isolation Forest, One-Class SVM) learn normal cluster behaviour
+from Prometheus metrics and flag 15-second snapshots that do not fit; a CPU threshold and a rolling
+z-score are the rule baselines. Two feature sets: IF-3 (`A_original`) and IF-7 (`B_extended`).
 
-**Result on the test set (scored once):** all 3 attacks caught, each within about 15 s.
-Precision 0.78, recall 0.77, F1 0.78, false alarm rate 11%.
+**Result:** settings frozen on validation 2026-11-24 22:31, then scored once. F1 validation / test /
+holdout: IF-3 0.95 / 0.60 / 0.58, IF-7 0.73 / 0.80 / 0.87, CPU rule 0.90 / 0.83 / 0.91. Validation
+picked IF-3; IF-7 generalised to unseen workloads; SHAP shows IF-3 reads a high request rate as an
+attack (`shap_results/`). Full numbers: `README.md` and `CLAUDE.md` Status.
 
 | Done | Not done |
 |---|---|
-| Labelled 2.5-hour experiment (7 runs, 503 rows) | 3 repeat runs (about 7.5 h) — set up, not started |
-| Train / tune / test pipeline, test set scored | Folder cleanup and recent edits not committed |
-| Slides (40) and progress report v3 | `live_detector.py` still uses the old Checkpoint 1 model |
-| Baselines (CPU rule, z-score) removed everywhere | Final report |
+| 63 runs, 4,847 rows (2.5-hour set, repeats `_r2`–`_r4`, batch/creep, holdout) | Final report (Word, due 2026-12-15) |
+| Tuning, test scoring (2026-11-24) and pre-registered holdout (2026-11-25) | Presentation on Dec 7–8 (Moodle upload due 2026-12-29) |
+| SHAP + leave-one-workload-out analysis | |
+| Presentation deck (18 slides) | |
 
-Repo: github.com/DevSiyoOps/kubernetes-ml-anomaly-monitor, branch `1st-PR`, PR #1.
-Last commit: `b1a1510` (baselines removed).
+Repo: github.com/DevSiyoOps/kubernetes-ml-anomaly-monitor, everything on `master`.
+
+**Why the baselines came back:** they were removed on Nov 5, the day after the first test scoring,
+with no reason recorded, while the CPU rule had scored F1 0.79 vs the Isolation Forest's 0.78.
+A comparison with a simple rule is expected (the course pipeline and Progress Check 3, which also
+asks for at least two ML models), so the report shows it openly.
 
 ## 2. Environment and how to run
 
@@ -47,7 +54,9 @@ kubectl port-forward svc/hpa-app 8080:80
 ```bash
 python3 run_scenarios.py list                          # show the 7 scenarios
 python3 run_scenarios.py run all --suffix _r2          # run all 7 tests (about 2.5 h)
-python3 export_runs.py                                 # pull metrics from Prometheus, build dataset.csv
+python3 export_runs.py --step 15                       # pull metrics from Prometheus, build dataset.csv (15 s = same as the 2.5-hour set)
+./overnight_runs.sh --check                            # check cluster + Prometheus, no load
+./overnight_runs.sh                                    # _r2 _r3 _r4 + export, about 8.4 h
 RESULTS_ROOT=2.5_hour_run_results python3 evaluate.py           # tuning on the validation set
 RESULTS_ROOT=2.5_hour_run_results python3 evaluate.py --final   # test set, run ONCE
 python3 plot_contamination.py                          # contamination picture
@@ -134,6 +143,20 @@ false alarm rate. 0.03 gave F1 0.88 with 3% false alarms.
 
 **Validation set:** F1 0.88, false alarms 3% (pilot was 0.49 and 27%).
 
+**All detectors (restored 2026-11-23).** Each tuned on validation by the same rule. Test numbers are
+from the first test scoring (Nov 4, `test_log.csv` row 1); the One-Class SVM has not been scored on
+the test set yet and will be scored with everything else tomorrow.
+
+| Detector | Validation F1 | Validation false alarms | Test F1 | Test false alarms |
+|---|---|---|---|---|
+| Isolation Forest (c=0.03) | 0.88 | 3% | 0.78 | 11% |
+| One-Class SVM (nu=0.01, gamma=0.001) | 0.56 | 27% | not scored | |
+| CPU threshold (> 34.5% of a core) | 0.96 | 0% | 0.79 | 9% |
+| Rolling z-score (window 20, k=2) | 0.61 | 5% | 0.40 | 6% |
+
+The simple CPU rule matches or beats the Isolation Forest overall; the forest only wins on busy
+normal bursts (16% vs 21% false alarms). This is reported openly.
+
 **Feature sets (validation F1, each at its own best contamination):** A original 3 = 0.93 · B ours, 7 = 0.88 ·
 C = B + desired pods = 0.83 · D = B + network + memory = 0.87.
 
@@ -161,9 +184,9 @@ MLproject/
 └── old/                    Checkpoint 1 and pilot files
 ```
 
-**Commit state:** everything after `b1a1510` is uncommitted — the folder moves, `prometheus_log.csv`
-renames, `predictions.csv`, `plot_contamination.py`, notebook wording, README and this file.
-`__pycache__/` and the `.joblib` model are left out on purpose.
+**Commit state:** up to `d804754` is committed and pushed. The 2026-11-23 work (baselines + One-Class
+SVM in `evaluate.py`, `live_detector.py`, `overnight_runs.sh`, docs) is not committed yet.
+`__pycache__/`, `.DS_Store` and the `.joblib` model are left out on purpose (there is no `.gitignore`).
 
 ## 7. Deliverables
 
@@ -173,18 +196,36 @@ renames, `predictions.csv`, `plot_contamination.py`, notebook wording, README an
 | Contamination slide | Slide 27 | Has the first picture; clearer `contamination_explained_v2.png` (in Downloads, also `3_model_output/contamination_explained.png`) ready to swap in |
 | Progress report | `~/Downloads/SENG5070_Progress_Report_Siya_Grover_v3.pdf` | Baselines removed; v2 and the original are kept |
 | Notebook | `progress_check2.ipynb` | Pilot results; wording updated, not re-run |
+| Final report draft | Claude Doc "SENG 5070 Final Report: Anomaly Detection for Kubernetes Autoscaling" (https://claude.ai/artifact/CpbMZqyAM9ANTHFGUo5Rti), exports to PDF | Sections 1–7, 9–12 written 2026-11-23; every **[TBD after repeat runs]** filled tomorrow |
 
 ## 8. Open items, in order
 
-1. Check the folder cleanup, then commit (as DevSiyoOps, noreply email, no Claude co-author).
-2. Swap the clearer contamination picture into slide 27.
-3. Start the 3 repeat runs when ready (laptop plugged in, lid open):
-   `python3 run_scenarios.py run all --suffix _r2`, then `_r3`, `_r4`; then `python3 export_runs.py`.
-4. Re-tune on the bigger validation set, then score the test set once more and report that it was re-run with more data.
-5. Re-check feature set A (3 features) vs B on the repeat runs, not on the test set.
-6. Give pods a bigger CPU request (100–200m) so the pod count can tell normal from attack.
-7. Update `live_detector.py` to the new 7-feature model.
-8. Write the final report (due date not verified).
+**Tonight (2026-11-23):** `./overnight_runs.sh` (laptop plugged in, lid open). About 8.4 h for
+`_r2 _r3 _r4`; it keeps the Mac awake, logs to `7.5_hour_run_results/overnight_log.txt` and exports
+at a 15 s step at the end. `./overnight_runs.sh --check` passed at 14:06, and a 3-minute pilot
+(scratch folder) went traffic → HPA 1→10 pods → Prometheus → labelled rows correctly.
+
+**Tomorrow (2026-11-24), in order:**
+1. Read `7.5_hour_run_results/overnight_log.txt`: 21 runs complete, export wrote `dataset.csv`.
+2. Tune on old + new runs together (validation only):
+   `python3 evaluate.py --data 2.5_hour_run_results/2_model_input/dataset.csv,7.5_hour_run_results/2_model_input/dataset.csv --out 7.5_hour_run_results/3_model_output`
+3. Re-check feature set A vs B in that report's ablation table (validation, not test).
+4. If a setting changes, decide it there. Then run the same command with `--final` **once**.
+5. Fill the report and slides from `7.5_hour_run_results/3_model_output/`. Say the test set was
+   scored a second time, with more data, and that the original test runs were already seen once.
+6. Slides (by hand; the API can only insert images from a public URL):
+   - slide 27: swap in `contamination_explained.png`
+   - add a comparison slide: the four detectors' test table (from `test_metrics.csv`)
+   - add one slide on the One-Class SVM (second ML model) and why it over-flags new normal traffic
+   - update every results number to the re-run, and say the test set was scored a second time
+7. Commit when Siya approves.
+
+**Deferred (state as future work in the report):** a bigger pod CPU request (100–200m) so the pod
+count separates normal from attack; it would need new runs that can't be pooled with the 50m data.
+
+**Deadlines found on Moodle (2026-11-23):** the course outline puts the Project Final Report in
+week 13 (Nov 30 – Dec 4) and presentations Dec 7–8. No final report guideline is posted yet; the
+progress report guideline asked for a ~2-page PDF with fixed sections.
 
 ## 9. Rules and gotchas
 
